@@ -68,6 +68,7 @@ export default function HomePage() {
   const [killCooldown, setKillCooldown] = useState(0);
   const [lightsSabotaged, setLightsSabotaged] = useState(false);
   const [sabotageCooldown, setSabotageCooldown] = useState(0);
+  const [showDebugImpostors, setShowDebugImpostors] = useState(false);
   const [joystickInput, setJoystickInput] = useState({ x: 0, y: 0 });
   const [impostorEjected, setImpostorEjected] = useState(false);
 
@@ -99,6 +100,16 @@ export default function HomePage() {
     setSabotageCooldown(22);
     setTimeout(() => setLightsSabotaged(false), 14000);
   }, [playerRole, lightsSabotaged, sabotageCooldown]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.shiftKey && e.key.toLowerCase() === "i") {
+        setShowDebugImpostors((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -512,6 +523,17 @@ export default function HomePage() {
           onSelectTask={() => setShowMap(false)}
           onClose={() => setShowMap(false)}
         />
+      )}
+
+      {/* Secret Testing Debug Pill (Shift + I) */}
+      {showDebugImpostors && (
+        <div className="pointer-events-none fixed left-1/2 top-2 z-50 -translate-x-1/2 rounded-full border-2 border-red-500 bg-black/85 px-4 py-1 font-mono text-xs font-bold text-red-400 shadow-lg">
+          DEBUG IMPOSTORS:{" "}
+          {[
+            ...(playerRole === "IMPOSTOR" ? [MISSION_CONFIG.crewmateName] : []),
+            ...botsRef.current.filter((b) => b.isImpostor).map((b) => `${b.name}${b.alive ? "" : " (DEAD)"}`),
+          ].join(", ")}
+        </div>
       )}
     </main>
   );
