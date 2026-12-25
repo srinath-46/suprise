@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Volume2, VolumeX, PartyPopper, Map as MapIcon, Wrench, Megaphone, Activity, Crosshair, Skull, ArrowUpRight, Zap } from "lucide-react";
-import { MISSION_CONFIG, SUIT_COLORS, TaskId } from "@/config/missionConfig";
+import { MISSION_CONFIG, TaskId } from "@/config/missionConfig";
 import { StationDef } from "@/game/skeldMap";
 
 interface GameHUDProps {
@@ -195,24 +195,6 @@ export function GameHUD({
                 <VolumeX className="h-6 w-6 stroke-[2.4]" />
               )}
             </button>
-          </div>
-
-          {/* Suit Color Pills */}
-          <div className="flex items-center gap-1.5 rounded-full border-[3px] border-[#0b0e14] bg-[#232933]/90 px-2.5 py-1 shadow-md">
-            {SUIT_COLORS.map((c) => (
-              <button
-                key={c.name}
-                type="button"
-                onClick={() => onChangeSuitColor(c.hex)}
-                aria-label={`Select ${c.name} suit color`}
-                className={`h-5 w-5 rounded-full border-2 transition ${
-                  suitColor === c.hex
-                    ? "scale-110 border-white"
-                    : "border-[#0b0e14] opacity-85 hover:opacity-100"
-                }`}
-                style={{ backgroundColor: c.hex }}
-              />
-            ))}
           </div>
         </div>
       </div>
