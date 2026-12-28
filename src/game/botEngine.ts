@@ -24,6 +24,7 @@ export interface BotPlayer {
   waypointIdx: number;
   route: { x: number; y: number }[];
   pauseTimer: number;
+  activeAction?: "task" | "scan" | "vitals" | "track" | null;
   currentRoom: string;
   lastSeenRoom: string;
   witnessLog: { targetName: string; room: string; time: number }[];
@@ -410,6 +411,7 @@ export function createInitialBots(impostorCount = 3): BotPlayer[] {
       waypointIdx: 1 % cfg.route.length,
       route: cfg.route.map((pt) => ({ ...pt })),
       pauseTimer: 0.6 + Math.random() * 1.4,
+      activeAction: null,
       currentRoom: startRoom,
       lastSeenRoom: startRoom,
       witnessLog: [],
@@ -445,7 +447,11 @@ export function updateBots(
     if (bot.pauseTimer > 0) {
       bot.pauseTimer = Math.max(0, bot.pauseTimer - dt);
       bot.isMoving = false;
+      if (bot.pauseTimer <= 0) {
+        bot.activeAction = null;
+      }
     } else {
+      bot.activeAction = null;
       const target = bot.route[bot.waypointIdx];
       const dx = target.x - bot.x;
       const dy = target.y - bot.y;
@@ -456,9 +462,21 @@ export function updateBots(
         bot.y = target.y;
         bot.waypointIdx = (bot.waypointIdx + 1) % bot.route.length;
         const inTaskRoom = ["MEDBAY", "ADMIN", "SECURITY", "ELECTRICAL", "NAVIGATION", "STORAGE"].includes(bot.currentRoom);
-        bot.pauseTimer = inTaskRoom
-          ? brain.taskPauseMin + Math.random() * (brain.taskPauseMax - brain.taskPauseMin)
-          : 0.35 + Math.random() * 0.7;
+        if (inTaskRoom) {
+          bot.pauseTimer =
+            brain.taskPauseMin + Math.random() * (brain.taskPauseMax - brain.taskPauseMin);
+          bot.activeAction =
+            bot.currentRoom === "MEDBAY" && !bot.isImpostor ? "scan" : "task";
+        } else if (bot.role === "Scientist" && Math.random() < 0.45) {
+          bot.pauseTimer = 1.6 + Math.random() * 1.4;
+          bot.activeAction = "vitals";
+        } else if (bot.role === "Tracker" && Math.random() < 0.4) {
+          bot.pauseTimer = 1.4 + Math.random() * 1.2;
+          bot.activeAction = "track";
+        } else {
+          bot.pauseTimer = 0.4 + Math.random() * 0.8;
+          bot.activeAction = null;
+        }
         bot.isMoving = false;
       } else {
         const step = Math.min(dist, botSpeed * dt);

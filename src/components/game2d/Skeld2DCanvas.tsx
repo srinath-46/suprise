@@ -666,6 +666,37 @@ export function Skeld2DCanvas({
         const botLegOffset = bot.isMoving && !noMotion ? Math.sin(bot.walkPhase) * 6 : 0;
         const botBodyBob = bot.isMoving && !noMotion ? Math.abs(Math.sin(bot.walkPhase)) * 3 : 0;
 
+        // Visual role & task cues (MedBay scan, Vitals tablet, Tracker ping, Task progress)
+        if (bot.activeAction === "scan") {
+          const scanWave = (Math.sin(performance.now() * 0.008) + 1) * 0.5;
+          ctx.save();
+          ctx.strokeStyle = "rgba(57, 231, 95, 0.75)";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.ellipse(bot.x, bot.y + 18, 24, 9, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(bot.x, bot.y + 16 - scanWave * 36, 22, 7, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        } else if (bot.activeAction === "vitals") {
+          ctx.save();
+          ctx.fillStyle = "rgba(56, 232, 255, 0.28)";
+          ctx.beginPath();
+          ctx.arc(bot.x, bot.y - 6, 24, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else if (bot.activeAction === "track") {
+          const pulse = ((performance.now() * 0.002) % 1) * 24 + 14;
+          ctx.save();
+          ctx.strokeStyle = "rgba(250, 204, 21, 0.55)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(bot.x, bot.y, pulse, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
         drawAmongUsCrewmate(
           ctx,
           bot.x,
@@ -676,6 +707,16 @@ export function Skeld2DCanvas({
           botLegOffset,
           null
         );
+
+        if (bot.activeAction === "task") {
+          ctx.save();
+          ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+          ctx.fillRect(bot.x - 16, bot.y - 56, 32, 5);
+          const pct = Math.min(1, Math.max(0.15, 1 - bot.pauseTimer / 4));
+          ctx.fillStyle = "#4ade80";
+          ctx.fillRect(bot.x - 15, bot.y - 55, 30 * pct, 3);
+          ctx.restore();
+        }
 
         ctx.fillStyle = "rgba(0,0,0,0.6)";
         ctx.font = "bold 13px monospace";
