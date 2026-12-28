@@ -28,6 +28,7 @@ import { MeetingSplash } from "@/components/hud/MeetingSplash";
 import { MeetingModal } from "@/components/hud/MeetingModal";
 import { VictoryFinale } from "@/components/hud/VictoryFinale";
 import { SkeldMapModal } from "@/components/hud/SkeldMapModal";
+import { KillCutscene } from "@/components/hud/KillCutscene";
 
 const PLAYER_ROLES = ["IMPOSTOR", "CREWMATE", "SCIENTIST", "ENGINEER", "TRACKER"] as const;
 
@@ -71,6 +72,11 @@ export default function HomePage() {
   const [showDebugImpostors, setShowDebugImpostors] = useState(false);
   const [joystickInput, setJoystickInput] = useState({ x: 0, y: 0 });
   const [impostorEjected, setImpostorEjected] = useState(false);
+  const [killCutscene, setKillCutscene] = useState<{
+    killerColor: string;
+    victimColor: string;
+    victimName: string;
+  } | null>(null);
 
   const botsRef = useRef<BotPlayer[]>([]);
   const bodiesRef = useRef<DeadBody[]>([]);
@@ -221,7 +227,9 @@ export default function HomePage() {
   };
 
   const handleKillBot = useCallback(() => {
-    if (playerRole !== "IMPOSTOR" || !nearBot || !nearBot.alive || killCooldown > 0) return;
+    if (playerRole !== "IMPOSTOR" || !nearBot || !nearBot.alive || killCooldown > 0 || killCutscene) return;
+    const victimColor = nearBot.color;
+    const victimName = nearBot.name;
     nearBot.alive = false;
     bodiesRef.current.push({
       id: `body-${nearBot.id}-${Date.now()}`,
@@ -233,6 +241,11 @@ export default function HomePage() {
       reported: false,
     });
     sfx.playKill();
+    setKillCutscene({
+      killerColor: suitColor,
+      victimColor,
+      victimName,
+    });
     setNearBot(null);
     setKillCooldown(8);
 
@@ -242,9 +255,9 @@ export default function HomePage() {
       setTimeout(() => {
         sfx.playVictory();
         setShowFinale(true);
-      }, 600);
+      }, 1450);
     }
-  }, [playerRole, nearBot, killCooldown]);
+  }, [playerRole, nearBot, killCooldown, killCutscene, suitColor]);
 
   const handleVentHop = useCallback(() => {
     if (playerRole !== "IMPOSTOR" && playerRole !== "ENGINEER") return;
@@ -352,6 +365,16 @@ export default function HomePage() {
       )}
 
       {/* Main Game HUD + Virtual Joystick */}
+      {killCutscene && (
+        <KillCutscene
+          killerColor={killCutscene.killerColor}
+          victimColor={killCutscene.victimColor}
+          victimName={killCutscene.victimName}
+          reducedMotion={reducedMotion}
+          onComplete={() => setKillCutscene(null)}
+        />
+      )}
+
       {unlocked && shhhDone && roleRevealed && (
         <>
           <GameHUD
