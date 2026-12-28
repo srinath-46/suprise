@@ -146,7 +146,8 @@ export function MeetingModal({
   const [selectedBotId, setSelectedBotId] = useState<string | null>(null);
   const [phase, setPhase] = useState<"voting" | "reveal" | "ejection">("voting");
   const [timeLeft, setTimeLeft] = useState<number>(MEETING_DURATION_SECONDS);
-  const [chatOpen, setChatOpen] = useState<boolean>(true);
+  const [chatOpen, setChatOpen] = useState<boolean>(false);
+  const [unreadCount, setUnreadCount] = useState<number>(0);
   const [votesByTarget, setVotesByTarget] = useState<Record<string, VoterBadge[]>>({});
   const [votedIds, setVotedIds] = useState<Set<string>>(new Set());
   const [ejectedTarget, setEjectedTarget] = useState<MeetingBot | null>(null);
@@ -175,6 +176,7 @@ export function MeetingModal({
       setTypingSender(null);
       if (popped) {
         setChatMessages((prev) => [...prev, popped]);
+        setUnreadCount((c) => c + 1);
         sfx.playKeyBeep(560, 0.03);
       }
       if (pendingQueueRef.current.length > 0) {
@@ -602,411 +604,383 @@ export function MeetingModal({
   }
 
   const isReporterPlayer = reporterName === playerName;
+  const tabletBezelBg = playerColor === "#ec4899" ? "#f4a6c8" : playerColor;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-2 backdrop-blur-sm sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-2 backdrop-blur-sm sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="meeting-modal-title"
     >
-      {/* Heavy Brushed-Metal Tablet Bezel */}
-      <div className="relative flex max-h-[95vh] w-full max-w-5xl flex-col rounded-[26px] border-[4px] border-[#0b0e14] bg-gradient-to-b from-[#8b9bb4] via-[#6b7b93] to-[#475569] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.88),inset_0_2px_0_rgba(255,255,255,0.45)] sm:p-3.5">
-        {/* Tablet Speaker / Camera Detail */}
+      {/* Classic Among Us Colored Tablet Bezel with Left Pill Button */}
+      <div
+        className="relative flex max-h-[94vh] w-full max-w-5xl items-stretch rounded-[32px] border-[5px] border-[#0b0e14] py-3 pl-9 pr-4 shadow-[0_24px_60px_rgba(0,0,0,0.88),inset_0_3px_0_rgba(255,255,255,0.45)] sm:py-4 sm:pl-12 sm:pr-5"
+        style={{ backgroundColor: tabletBezelBg }}
+      >
+        {/* Left Pill Home Button */}
         <div
-          className="mb-1.5 flex items-center justify-center gap-2"
+          className="absolute left-2.5 top-1/2 h-16 w-4 -translate-y-1/2 rounded-full border-[3px] border-[#0b0e14] bg-white/45 shadow-inner sm:left-3.5 sm:h-20 sm:w-5"
           aria-hidden="true"
-        >
-          <span className="h-1.5 w-12 rounded-full border border-[#0b0e14]/70 bg-[#334155]" />
-          <span className="h-2 w-2 rounded-full border border-[#0b0e14]/80 bg-[#0f172a]" />
-        </div>
+        />
 
-        {/* Inner Tablet Screen Surface */}
-        <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border-[3px] border-[#0b0e14] bg-gradient-to-b from-[#c7d2e0] to-[#94a3b8]">
-          {/* Top Header */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#0b0e14] bg-[#7c8da5]/65 px-3.5 py-2.5 sm:px-5 sm:py-3">
-            <div className="flex items-center gap-2.5">
-              <div
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-[2.5px] border-[#0b0e14] shadow-sm ${
-                  reason === "body"
-                    ? "bg-red-500 text-white"
-                    : "bg-amber-400 text-[#0b0e14]"
-                }`}
+        {/* Inner Dark Slate Screen */}
+        <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border-[4px] border-[#0b0e14] bg-gradient-to-b from-[#69737d] to-[#525b65] px-3 py-3 sm:px-5 sm:py-4">
+          {/* Top Status & Header Bar */}
+          <div className="relative z-10 mb-3 flex items-center justify-between gap-2">
+            {/* Signal Bars */}
+            <div className="flex items-end gap-1" aria-hidden="true">
+              <span className="h-2 w-1.5 rounded-xs bg-[#8e98a2]" />
+              <span className="h-3 w-1.5 rounded-xs bg-[#8e98a2]" />
+              <span className="h-4 w-1.5 rounded-xs bg-[#8e98a2]" />
+              <span className="h-5 w-1.5 rounded-xs bg-[#8e98a2]/45" />
+            </div>
+
+            {/* Center Title */}
+            <div className="text-center">
+              <h2
+                id="meeting-modal-title"
+                className="font-display text-xl font-black tracking-wide text-white au-text-outline sm:text-3xl"
               >
-                {reason === "body" ? (
-                  <Skull className="h-5 w-5" aria-hidden="true" />
-                ) : (
-                  <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+                Who Is The Impostor?
+              </h2>
+              <p className="font-mono text-[10px] font-bold text-slate-200/90 sm:text-xs">
+                {reason === "body" ? "Dead Body Reported" : "Emergency Meeting"} •{" "}
+                {reporterName}
+              </p>
+            </div>
+
+            {/* Right: Chat Bubble Button + Battery */}
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.playKeyBeep(620, 0.04);
+                  setChatOpen((prev) => !prev);
+                  setUnreadCount(0);
+                }}
+                aria-label="Toggle Crewmate Chat"
+                className="relative flex h-10 w-11 items-center justify-center rounded-xl border-[3px] border-[#0b0e14] bg-[#e2e8f0] text-[#0b0e14] shadow-[0_3px_0_#334155] transition hover:bg-white active:translate-y-0.5"
+              >
+                <MessageSquare className="h-5 w-5" aria-hidden="true" />
+                {unreadCount > 0 && !chatOpen && (
+                  <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full border-2 border-[#0b0e14] bg-red-500 px-1 font-mono text-[10px] font-black text-white">
+                    {unreadCount}
+                  </span>
+                )}
+              </button>
+
+              {/* Battery Icon */}
+              <div
+                className="hidden items-center sm:flex"
+                aria-hidden="true"
+              >
+                <div className="flex h-6 w-10 items-center rounded-md border-[2.5px] border-[#8e98a2] p-0.5">
+                  <div className="h-full w-3/4 rounded-xs bg-[#8e98a2]" />
+                </div>
+                <div className="h-3 w-1 rounded-r-xs bg-[#8e98a2]" />
+              </div>
+            </div>
+          </div>
+
+          {/* 3-Column Nameplate Grid */}
+          <div className="relative z-10 grid min-h-0 flex-1 grid-cols-1 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Human Player Card (YOU) */}
+            <div className="relative flex min-h-[68px] flex-col justify-center rounded-xl border-[3px] border-[#0b0e14] bg-[#f4f6f8] px-3 py-1.5 shadow-[0_3px_0_#334155]">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="relative shrink-0">
+                    <MiniCrewmateIcon color={playerColor} size={38} />
+                    <span className="absolute -left-1 -top-1 rounded-full border border-[#0b0e14] bg-slate-800 px-1 font-mono text-[8px] font-black text-white">
+                      Lv99
+                    </span>
+                    {votedIds.has(PLAYER_VOTER_ID) && (
+                      <span
+                        className="absolute -right-2 -top-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#0b0e14] bg-red-600 text-[9px] font-black text-white shadow"
+                        title="Voted"
+                      >
+                        ✓
+                      </span>
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <span className="truncate font-display text-sm font-black text-[#0b0e14] sm:text-base">
+                        {playerName}
+                      </span>
+                      <span className="rounded border border-[#0b0e14] bg-cyan-300 px-1 font-mono text-[9px] font-black text-[#0b0e14]">
+                        YOU
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {isReporterPlayer && (
+                  <Megaphone
+                    className="h-5 w-5 shrink-0 text-slate-700"
+                    aria-label="Reporter"
+                  />
                 )}
               </div>
-              <div>
-                <h2
-                  id="meeting-modal-title"
-                  className="font-display text-lg font-black tracking-wide text-white au-text-outline sm:text-2xl"
-                >
-                  Who Is The Impostor?
-                </h2>
-                <div className="flex items-center gap-1.5 font-mono text-[11px] font-extrabold text-[#0b0e14]">
-                  {reporterColor && (
-                    <MiniCrewmateIcon color={reporterColor} size={16} />
-                  )}
-                  <span>
-                    Reported by{" "}
-                    <span className="underline decoration-[#0b0e14]/40">
-                      {reporterName}
-                    </span>
-                  </span>
-                </div>
-              </div>
-            </div>
 
-            <div className="flex items-center gap-2">
-              {/* Reason Pill */}
-              <span
-                className={`rounded-lg border-[2.5px] border-[#0b0e14] px-2.5 py-1 font-mono text-[11px] font-black tracking-wider uppercase shadow-sm ${
-                  reason === "body"
-                    ? "bg-red-600 text-white"
-                    : "bg-amber-400 text-[#0b0e14]"
-                }`}
-              >
-                {reason === "body" ? "DEAD BODY REPORTED" : "EMERGENCY MEETING"}
-              </span>
-
-              {/* Countdown Timer */}
-              <div
-                className={`inline-flex items-center gap-1.5 rounded-lg border-[2.5px] border-[#0b0e14] px-2.5 py-1 font-mono text-xs font-black shadow-sm ${
-                  phase === "reveal"
-                    ? "bg-emerald-500 text-[#052e16]"
-                    : timeLeft <= 10
-                      ? "animate-pulse bg-red-600 text-white"
-                      : "bg-[#1e293b] text-white"
-                }`}
-                aria-live="polite"
-              >
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{phase === "reveal" ? "VOTES IN" : `${timeLeft}s`}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Main Content: Voting Grid + Collapsible / Side-by-Side Crewmate Chat */}
-          <div className="relative z-10 grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-y-auto p-3 sm:p-4 lg:grid-cols-12">
-            {/* Left / Main Area: 2-Column Player Voting Cards */}
-            <div
-              className={`flex flex-col justify-between gap-3 ${
-                chatOpen ? "lg:col-span-7" : "lg:col-span-12"
-              }`}
-            >
-              <div className="grid max-h-[48vh] grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
-                {/* Human Player Card (YOU) */}
-                <div className="relative flex min-h-[70px] flex-col justify-center rounded-xl border-[3px] border-[#0b0e14] bg-[#f1f5f9] px-3 py-2 shadow-[0_3px_0_#475569]">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <MiniCrewmateIcon color={playerColor} size={36} />
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="truncate font-display text-sm font-black text-[#0b0e14]">
-                            {playerName}
-                          </span>
-                          <span className="rounded border border-[#0b0e14] bg-cyan-300 px-1.5 py-0.5 font-mono text-[9px] font-black text-[#0b0e14]">
-                            YOU
-                          </span>
-                          {isReporterPlayer && (
-                            <span
-                              className="inline-flex items-center gap-0.5 rounded border border-[#0b0e14] bg-orange-400 px-1.5 py-0.5 font-mono text-[9px] font-black text-[#0b0e14]"
-                              title="Reporter"
-                            >
-                              <Megaphone className="h-2.5 w-2.5" aria-hidden="true" />
-                            </span>
-                          )}
-                        </div>
-                        <span className="font-mono text-[10px] font-bold text-slate-600">
-                          Crewmate
-                        </span>
-                      </div>
-                    </div>
-
-                    {votedIds.has(PLAYER_VOTER_ID) && (
-                      <span className="-rotate-6 rounded border-2 border-[#0b0e14] bg-[#22c55e] px-2 py-0.5 font-mono text-[10px] font-black tracking-tight text-[#052e16] shadow-sm">
-                        I VOTED
+              {phase === "reveal" &&
+                (votesByTarget[PLAYER_VOTER_ID]?.length ?? 0) > 0 && (
+                  <div className="mt-1 flex flex-wrap items-center gap-1 border-t border-slate-300 pt-1">
+                    {votesByTarget[PLAYER_VOTER_ID].map((voter) => (
+                      <span
+                        key={voter.voterId}
+                        title={`Voted by ${voter.voterName}`}
+                        className="inline-flex"
+                      >
+                        <MiniCrewmateIcon color={voter.color} size={18} />
                       </span>
-                    )}
+                    ))}
                   </div>
+                )}
+            </div>
 
-                  {/* Vote Reveal Badges on Player Card */}
-                  {phase === "reveal" &&
-                    (votesByTarget[PLAYER_VOTER_ID]?.length ?? 0) > 0 && (
-                      <div className="mt-1.5 flex flex-wrap items-center gap-1 border-t border-slate-300 pt-1">
-                        {votesByTarget[PLAYER_VOTER_ID].map((voter) => (
-                          <span
-                            key={voter.voterId}
-                            title={`Voted by ${voter.voterName}`}
-                            className="inline-flex"
-                          >
-                            <MiniCrewmateIcon color={voter.color} size={18} />
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                </div>
+            {/* Bot Nameplates */}
+            {bots.map((bot, botIdx) => {
+              const isSelected = selectedBotId === bot.id && phase === "voting";
+              const isDead = !bot.alive;
+              const isReporter = bot.name === reporterName;
+              const hasVoted = votedIds.has(bot.id);
+              const votesForBot = votesByTarget[bot.id] ?? [];
+              const lvNum = ((botIdx * 7 + bot.name.length * 3) % 45) + 1;
 
-                {/* Bot Voting Cards (up to 9 bots) */}
-                {bots.map((bot) => {
-                  const isSelected = selectedBotId === bot.id && phase === "voting";
-                  const isDead = !bot.alive;
-                  const isReporter = bot.name === reporterName;
-                  const hasVoted = votedIds.has(bot.id);
-                  const votesForBot = votesByTarget[bot.id] ?? [];
-
-                  return (
-                    <div
-                      key={bot.id}
-                      className={`relative flex min-h-[70px] flex-col justify-center rounded-xl border-[3px] px-3 py-2 transition ${
-                        isDead
-                          ? "border-[#0b0e14] bg-[#64748b]/75 opacity-75"
-                          : isSelected
-                            ? "border-[#0284c7] bg-[#dbeafe] ring-2 ring-[#38e8ff] shadow-[0_3px_0_#0284c7]"
-                            : "border-[#0b0e14] bg-[#f1f5f9] shadow-[0_3px_0_#475569] hover:bg-white"
-                      }`}
+              return (
+                <div
+                  key={bot.id}
+                  className={`relative flex min-h-[68px] flex-col justify-center rounded-xl border-[3px] px-3 py-1.5 transition ${
+                    isDead
+                      ? "border-[#0b0e14] bg-[#8c959e]/80 opacity-80"
+                      : isSelected
+                        ? "border-[#facc15] bg-[#f8fafc] ring-2 ring-[#facc15] shadow-[0_3px_0_#ca8a04]"
+                        : "border-[#0b0e14] bg-[#f4f6f8] shadow-[0_3px_0_#334155] hover:bg-white"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      disabled={isDead || phase !== "voting"}
+                      onClick={() => {
+                        sfx.playKeyBeep(660, 0.05);
+                        setSelectedBotId(isSelected ? null : bot.id);
+                      }}
+                      className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 text-left disabled:cursor-not-allowed"
                     >
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="relative shrink-0">
+                        <MiniCrewmateIcon
+                          color={bot.color}
+                          dead={isDead}
+                          size={38}
+                        />
+                        {!isDead && (
+                          <span className="absolute -left-1 -top-1 rounded-full border border-[#0b0e14] bg-slate-800 px-1 font-mono text-[8px] font-black text-white">
+                            Lv{lvNum}
+                          </span>
+                        )}
+                        {hasVoted && !isDead && (
+                          <span
+                            className="absolute -right-2 -top-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#0b0e14] bg-red-600 text-[9px] font-black text-white shadow"
+                            title="Voted"
+                          >
+                            ✓
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <p
+                          className={`truncate font-display text-sm font-black sm:text-base ${
+                            isDead ? "text-slate-800/75" : "text-[#0b0e14]"
+                          }`}
+                        >
+                          {bot.name}
+                        </p>
+                        {phase === "reveal" && !isDead && (
+                          <p className="font-mono text-[10px] font-bold text-slate-600">
+                            {votesForBot.length} vote
+                            {votesForBot.length === 1 ? "" : "s"}
+                          </p>
+                        )}
+                      </div>
+                    </button>
+
+                    {isReporter && !isSelected && (
+                      <Megaphone
+                        className="h-5 w-5 shrink-0 text-slate-700"
+                        aria-label="Reporter"
+                      />
+                    )}
+
+                    {/* Confirm / Cancel Buttons when Selected */}
+                    {isSelected && !isDead && (
+                      <div className="flex shrink-0 items-center gap-1.5">
                         <button
                           type="button"
-                          disabled={isDead || phase !== "voting"}
-                          onClick={() => {
-                            sfx.playKeyBeep(660, 0.05);
-                            setSelectedBotId(isSelected ? null : bot.id);
-                          }}
-                          className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 text-left disabled:cursor-not-allowed"
+                          onClick={() => handleConfirmVote(bot)}
+                          aria-label={`Confirm vote for ${bot.name}`}
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border-[2.5px] border-[#0b0e14] bg-[#22c55e] text-[#052e16] shadow-[0_2px_0_#15803d] transition hover:bg-[#4ade80] active:translate-y-0.5"
                         >
-                          <MiniCrewmateIcon
-                            color={bot.color}
-                            dead={isDead}
-                            size={36}
-                          />
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-1.5">
-                              <p
-                                className={`truncate font-display text-sm font-black ${
-                                  isDead
-                                    ? "text-slate-900/70 line-through"
-                                    : "text-[#0b0e14]"
-                                }`}
-                              >
-                                {bot.name}
-                              </p>
-                              {isReporter && (
-                                <span
-                                  className="inline-flex shrink-0 items-center rounded border border-[#0b0e14] bg-orange-400 px-1 py-0.5 text-[#0b0e14]"
-                                  title="Reporter"
-                                >
-                                  <Megaphone
-                                    className="h-3 w-3"
-                                    aria-hidden="true"
-                                  />
-                                </span>
-                              )}
-                            </div>
-                            <p className="font-mono text-[10px] font-bold text-slate-600">
-                              {isDead
-                                ? "DEAD"
-                                : phase === "reveal"
-                                  ? `${votesForBot.length} vote${votesForBot.length === 1 ? "" : "s"}`
-                                  : isSelected
-                                    ? "Confirm vote?"
-                                    : "Tap to vote"}
-                            </p>
-                          </div>
+                          <Check className="h-5 w-5 stroke-[3]" aria-hidden="true" />
                         </button>
-
-                        {/* I VOTED Stamp */}
-                        {hasVoted && !isDead && (
-                          <span className="-rotate-6 shrink-0 rounded border-2 border-[#0b0e14] bg-[#22c55e] px-2 py-0.5 font-mono text-[10px] font-black tracking-tight text-[#052e16] shadow-sm">
-                            I VOTED
-                          </span>
-                        )}
-
-                        {/* Inline Confirm / Cancel Buttons */}
-                        {isSelected && !isDead && (
-                          <div className="flex shrink-0 items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => handleConfirmVote(bot)}
-                              aria-label={`Confirm vote for ${bot.name}`}
-                              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-lg border-[2.5px] border-[#0b0e14] bg-[#22c55e] px-2 font-mono text-[11px] font-black text-[#052e16] shadow-[0_2px_0_#15803d] transition hover:bg-[#4ade80] active:translate-y-0.5"
-                            >
-                              <Check className="h-4 w-4 stroke-[3]" aria-hidden="true" />
-                              VOTE
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                sfx.playKeyBeep(420, 0.04);
-                                setSelectedBotId(null);
-                              }}
-                              aria-label={`Cancel vote for ${bot.name}`}
-                              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-lg border-[2.5px] border-[#0b0e14] bg-[#ef4444] px-2 font-mono text-[11px] font-black text-white shadow-[0_2px_0_#991b1b] transition hover:bg-red-400 active:translate-y-0.5"
-                            >
-                              <X className="h-4 w-4 stroke-[3]" aria-hidden="true" />
-                              CANCEL
-                            </button>
-                          </div>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            sfx.playKeyBeep(420, 0.04);
+                            setSelectedBotId(null);
+                          }}
+                          aria-label={`Cancel vote for ${bot.name}`}
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border-[2.5px] border-[#0b0e14] bg-[#ef4444] text-white shadow-[0_2px_0_#991b1b] transition hover:bg-red-400 active:translate-y-0.5"
+                        >
+                          <X className="h-5 w-5 stroke-[3]" aria-hidden="true" />
+                        </button>
                       </div>
+                    )}
+                  </div>
 
-                      {/* Vote Reveal Mini-Crewmate Badges */}
-                      {phase === "reveal" && votesForBot.length > 0 && (
-                        <div className="mt-1.5 flex flex-wrap items-center gap-1 border-t border-slate-300 pt-1">
-                          {votesForBot.map((voter) => (
-                            <span
-                              key={voter.voterId}
-                              title={`Voted by ${voter.voterName}`}
-                              className="inline-flex"
-                            >
-                              <MiniCrewmateIcon color={voter.color} size={18} />
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Bottom Controls: SKIP VOTE + Skipped Votes Row + Chat Toggle */}
-              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t-[2.5px] border-[#0b0e14]/25 pt-2.5">
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    disabled={phase !== "voting"}
-                    onClick={handleSkipVote}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border-[3px] border-[#0b0e14] bg-[#f1f5f9] px-4 py-2 font-display text-sm font-black tracking-wide text-[#0b0e14] shadow-[0_3px_0_#475569] transition hover:bg-white active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    <SkipForward className="h-4 w-4" aria-hidden="true" />
-                    SKIP VOTE
-                  </button>
-
-                  {phase === "reveal" && (
-                    <div className="flex items-center gap-2 rounded-xl border-[2.5px] border-[#0b0e14] bg-[#e2e8f0] px-3 py-1.5">
-                      <span className="font-mono text-[11px] font-black text-[#0b0e14] uppercase">
-                        Skipped Votes:
-                      </span>
-                      {skippedVoters.length === 0 ? (
-                        <span className="font-mono text-[11px] font-bold text-slate-600">
-                          None
+                  {/* Vote Reveal Badges */}
+                  {phase === "reveal" && votesForBot.length > 0 && (
+                    <div className="mt-1 flex flex-wrap items-center gap-1 border-t border-slate-300 pt-1">
+                      {votesForBot.map((voter) => (
+                        <span
+                          key={voter.voterId}
+                          title={`Voted by ${voter.voterName}`}
+                          className="inline-flex"
+                        >
+                          <MiniCrewmateIcon color={voter.color} size={18} />
                         </span>
-                      ) : (
-                        <div className="flex flex-wrap items-center gap-1">
-                          {skippedVoters.map((voter) => (
-                            <span
-                              key={voter.voterId}
-                              title={`${voter.voterName} skipped`}
-                              className="inline-flex"
-                            >
-                              <MiniCrewmateIcon color={voter.color} size={18} />
-                            </span>
-                          ))}
-                        </div>
-                      )}
+                      ))}
                     </div>
                   )}
                 </div>
+              );
+            })}
+          </div>
 
-                <button
-                  type="button"
-                  onClick={() => setChatOpen((prev) => !prev)}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border-[2.5px] border-[#0b0e14] bg-[#334155] px-3 py-1.5 font-mono text-xs font-extrabold text-white shadow-[0_2px_0_#0b0e14] transition hover:bg-[#475569]"
-                >
-                  <MessageSquare className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
-                  <span>CHAT ({chatMessages.length})</span>
-                  {chatOpen ? (
-                    <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                  ) : (
-                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
-                </button>
-              </div>
+          {/* Bottom Bar: Skip Vote + Voting Ends In Timer */}
+          <div className="relative z-10 mt-3 flex flex-wrap items-center justify-between gap-2 border-t-2 border-black/20 pt-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                disabled={phase !== "voting"}
+                onClick={handleSkipVote}
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border-[3px] border-[#0b0e14] bg-[#e2e8f0] px-4 py-1.5 font-display text-sm font-black tracking-wide text-[#0b0e14] shadow-[0_3px_0_#334155] transition hover:bg-white active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <SkipForward className="h-4 w-4" aria-hidden="true" />
+                Skip Vote
+              </button>
+
+              {phase === "reveal" && skippedVoters.length > 0 && (
+                <div className="flex items-center gap-1.5 rounded-xl border-2 border-[#0b0e14] bg-[#e2e8f0] px-2.5 py-1">
+                  <span className="font-mono text-[10px] font-black text-[#0b0e14]">
+                    SKIPPED:
+                  </span>
+                  {skippedVoters.map((voter) => (
+                    <MiniCrewmateIcon
+                      key={voter.voterId}
+                      color={voter.color}
+                      size={18}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
 
-            {/* Right / Collapsible Area: Crewmate Chat Clues */}
-            {chatOpen && (
-              <div className="flex flex-col rounded-xl border-[3px] border-[#0b0e14] bg-[#1e293b] p-3 shadow-inner lg:col-span-5">
-                <div className="mb-2.5 flex items-center justify-between border-b border-slate-600/80 pb-2">
-                  <div className="flex items-center gap-2">
-                    <MessageSquare
-                      className="h-4 w-4 text-cyan-300"
-                      aria-hidden="true"
-                    />
-                    <h3 className="font-display text-xs font-black tracking-widest text-cyan-300 uppercase">
-                      CREWMATE CHAT
-                    </h3>
-                  </div>
-                  <span className="rounded bg-slate-700 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-300">
-                    {chatMessages.length}{" "}
-                    {chatMessages.length === 1 ? "message" : "messages"}
-                  </span>
-                </div>
-
-                <div className="flex max-h-[240px] flex-1 flex-col gap-2 overflow-y-auto pr-1 lg:max-h-[340px]">
-                  {chatMessages.length === 0 && !typingSender ? (
-                    <p className="py-6 text-center font-mono text-xs text-slate-400">
-                      Waiting for crewmates...
-                    </p>
-                  ) : (
-                    chatMessages.map((clue, idx) => (
-                      <div
-                        key={`${clue.sender}-${idx}`}
-                        className="flex items-start gap-2.5 rounded-xl border-2 border-[#0b0e14] bg-[#283548] p-2.5"
-                      >
-                        <MiniCrewmateIcon color={clue.color} size={28} />
-                        <div className="min-w-0 flex-1">
-                          <p className="font-display text-xs font-extrabold text-white au-text-outline-sm">
-                            {clue.sender}
-                          </p>
-                          <p className="mt-0.5 text-xs leading-relaxed text-slate-200">
-                            {clue.text}
-                          </p>
-                        </div>
-                      </div>
-                    ))
-                  )}
-                  {(typingSender || isSending) && (
-                    <p className="px-1 font-mono text-[11px] italic text-cyan-300/90">
-                      {typingSender ? `${typingSender} is typing...` : "Crewmates are thinking..."}
-                    </p>
-                  )}
-                  <div ref={chatEndRef} />
-                </div>
-
-                <form
-                  onSubmit={handleSendChat}
-                  className="mt-2.5 flex items-center gap-2 border-t border-slate-600/80 pt-2.5"
-                >
-                  <input
-                    type="text"
-                    value={chatInput}
-                    onChange={(e) => setChatInput(e.target.value)}
-                    placeholder="Ask the crew..."
-                    disabled={isSending || phase !== "voting"}
-                    maxLength={200}
-                    aria-label="Ask the crew"
-                    className="min-h-[44px] min-w-0 flex-1 rounded-xl border-2 border-[#0b0e14] bg-[#0f172a] px-3 py-2 font-mono text-xs text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
-                  />
-                  <button
-                    type="submit"
-                    disabled={
-                      isSending || phase !== "voting" || !chatInput.trim()
-                    }
-                    aria-label="Send message"
-                    className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border-2 border-[#0b0e14] bg-[#38e8ff] px-3 font-display text-xs font-black tracking-wide text-[#06131f] shadow-[0_2px_0_#0b5e73] transition hover:bg-[#62efff] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    <Send className="h-4 w-4" aria-hidden="true" />
-                    <span className="hidden sm:inline">SEND</span>
-                  </button>
-                </form>
-              </div>
-            )}
+            <div
+              className={`font-display text-base font-black tracking-wide au-text-outline sm:text-lg ${
+                timeLeft <= 10 && phase === "voting"
+                  ? "animate-pulse text-red-400"
+                  : "text-white"
+              }`}
+              aria-live="polite"
+            >
+              {phase === "reveal" ? "Votes Tallied!" : `Voting Ends In: ${timeLeft}s`}
+            </div>
           </div>
+
+          {/* Toggleable Among Us Chat Overlay */}
+          {chatOpen && (
+            <div className="absolute inset-3 z-30 flex flex-col rounded-2xl border-[4px] border-[#0b0e14] bg-[#cbd5e1] p-3 shadow-2xl sm:inset-5 sm:p-4">
+              <div className="mb-2.5 flex items-center justify-between border-b-2 border-slate-400 pb-2">
+                <div className="flex items-center gap-2">
+                  <MessageSquare className="h-5 w-5 text-[#0b0e14]" aria-hidden="true" />
+                  <h3 className="font-display text-base font-black text-[#0b0e14]">
+                    Crewmate Chat
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setChatOpen(false)}
+                  aria-label="Close Chat"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0b0e14] bg-red-500 text-white hover:bg-red-400"
+                >
+                  <X className="h-4 w-4 stroke-[3]" />
+                </button>
+              </div>
+
+              <div className="flex flex-1 flex-col gap-2 overflow-y-auto pr-1">
+                {chatMessages.length === 0 && !typingSender ? (
+                  <p className="py-8 text-center font-mono text-xs font-bold text-slate-600">
+                    Waiting for crewmates...
+                  </p>
+                ) : (
+                  chatMessages.map((clue, idx) => (
+                    <div
+                      key={`${clue.sender}-${idx}`}
+                      className="flex items-start gap-2.5 rounded-xl border-[2.5px] border-[#0b0e14] bg-white p-2.5 shadow-sm"
+                    >
+                      <MiniCrewmateIcon color={clue.color} size={30} />
+                      <div className="min-w-0 flex-1">
+                        <p className="font-display text-xs font-black text-[#0b0e14]">
+                          {clue.sender}
+                        </p>
+                        <p className="mt-0.5 text-xs font-medium leading-relaxed text-slate-800">
+                          {clue.text}
+                        </p>
+                      </div>
+                    </div>
+                  ))
+                )}
+                {(typingSender || isSending) && (
+                  <p className="px-1 font-mono text-[11px] font-bold italic text-slate-700">
+                    {typingSender
+                      ? `${typingSender} is typing...`
+                      : "Crewmates are thinking..."}
+                  </p>
+                )}
+                <div ref={chatEndRef} />
+              </div>
+
+              <form
+                onSubmit={handleSendChat}
+                className="mt-2.5 flex items-center gap-2 border-t-2 border-slate-400 pt-2.5"
+              >
+                <input
+                  type="text"
+                  value={chatInput}
+                  onChange={(e) => setChatInput(e.target.value)}
+                  placeholder="Type a message..."
+                  disabled={isSending || phase !== "voting"}
+                  maxLength={200}
+                  aria-label="Ask the crew"
+                  className="min-h-[44px] min-w-0 flex-1 rounded-xl border-[2.5px] border-[#0b0e14] bg-white px-3 py-2 font-mono text-xs font-bold text-[#0b0e14] placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+                />
+                <button
+                  type="submit"
+                  disabled={
+                    isSending || phase !== "voting" || !chatInput.trim()
+                  }
+                  aria-label="Send message"
+                  className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border-[2.5px] border-[#0b0e14] bg-[#22c55e] px-4 font-display text-xs font-black tracking-wide text-[#052e16] shadow-[0_2px_0_#15803d] transition hover:bg-[#4ade80] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  <span>Send</span>
+                </button>
+              </form>
+            </div>
+          )}
         </div>
       </div>
     </div>
