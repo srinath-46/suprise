@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Play } from "lucide-react";
 import { sfx } from "@/lib/sfx";
 
@@ -17,11 +18,19 @@ export interface RoleRevealProps {
 }
 
 const ROLE_DESCRIPTIONS: Record<string, string> = {
-  CREWMATE: "Complete all ship tasks and identify the Impostors before it's too late.",
-  SCIENTIST: "Access portable Vitals anywhere on the ship to monitor crewmate heartbeats.",
-  ENGINEER: "Use the ship's vents to move quickly between rooms and spot suspicious activity.",
-  TRACKER: "Plant a tracking beacon on a crewmate to follow their location across the ship.",
-  IMPOSTOR: "Use vents, fake tasks, and eliminate the crewmates to win!",
+  CREWMATE: "Complete all ship tasks and identify the Impostors",
+  SCIENTIST: "Access vitals at any time",
+  ENGINEER: "Use the vents to move fast across the ship",
+  TRACKER: "Track a crewmate's location",
+  IMPOSTOR: "Sabotage and eliminate the crewmates",
+};
+
+const ROLE_DISPLAY_NAME: Record<string, string> = {
+  CREWMATE: "Crewmate",
+  SCIENTIST: "Scientist",
+  ENGINEER: "Engineer",
+  TRACKER: "Tracker",
+  IMPOSTOR: "Impostor",
 };
 
 function CrewmateSilhouette({
@@ -125,9 +134,24 @@ export function RoleReveal({
   bots,
   onStart,
 }: RoleRevealProps) {
+  const [stage, setStage] = useState<"team" | "role">("team");
+
   const normalizedRole = playerRole.trim().toUpperCase() || "CREWMATE";
+  const isImpostor = normalizedRole === "IMPOSTOR";
+  const impostorCount = isImpostor ? 2 : 3;
+  const roleLabel = ROLE_DISPLAY_NAME[normalizedRole] ?? "Crewmate";
   const roleDescription =
     ROLE_DESCRIPTIONS[normalizedRole] ?? ROLE_DESCRIPTIONS.CREWMATE;
+
+  useEffect(() => {
+    if (stage === "team") {
+      const t = setTimeout(() => {
+        sfx.playKeyBeep(740, 0.06);
+        setStage("role");
+      }, 2800);
+      return () => clearTimeout(t);
+    }
+  }, [stage]);
 
   const splitIndex = Math.floor(bots.length / 2);
   const leftBots = bots.slice(0, splitIndex);
@@ -146,7 +170,7 @@ export function RoleReveal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-[#040711] px-4 py-8 text-white select-none"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-[#000000] px-4 py-10 text-white select-none"
       role="dialog"
       aria-modal="true"
       aria-labelledby="role-reveal-title"
@@ -168,96 +192,135 @@ export function RoleReveal({
         ))}
       </div>
 
-      {/* Top Title Block */}
-      <div className="relative z-10 mt-2 flex flex-col items-center text-center sm:mt-6">
-        <span className="mb-2 rounded-full border border-cyan-400/35 bg-cyan-500/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.22em] text-cyan-300 uppercase">
-          THE SKELD • MISSION BRIEFING
-        </span>
-        <h1
-          id="role-reveal-title"
-          className={`font-display text-5xl font-black tracking-[0.14em] uppercase au-text-outline sm:text-7xl ${
-            normalizedRole === "IMPOSTOR" ? "text-[#ef4444]" : "text-[#38e8ff]"
-          }`}
-        >
-          {normalizedRole}
-        </h1>
-        <p className="mt-2 max-w-xl text-xs font-semibold tracking-wide text-cyan-200/90 sm:text-sm">
-          {roleDescription}
-        </p>
-        <p className="mt-2.5 text-base font-bold tracking-wide text-slate-100 au-text-outline-sm sm:text-xl">
-          There are{" "}
-          <span className="font-extrabold text-[#ef4444]">3 Impostors</span>{" "}
-          among us
-        </p>
-      </div>
-
-      {/* Center Spotlight Band + Crewmate Lineup */}
-      <div className="relative z-10 my-4 flex w-full max-w-6xl items-center justify-center py-4 sm:my-6 sm:py-8">
-        {/* Horizontal Cyan Spotlight Band */}
-        <div
-          className="pointer-events-none absolute inset-x-0 top-1/2 h-40 -translate-y-1/2 sm:h-48"
-          aria-hidden="true"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 0%, rgba(56,232,255,0.14) 18%, rgba(56,232,255,0.34) 50%, rgba(56,232,255,0.14) 82%, transparent 100%)",
-          }}
-        />
-        <div
-          className="pointer-events-none absolute inset-x-6 top-1/2 h-[2px] -translate-y-20 bg-gradient-to-r from-transparent via-cyan-300/45 to-transparent sm:-translate-y-24"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-x-6 top-1/2 h-[2px] translate-y-20 bg-gradient-to-r from-transparent via-cyan-300/45 to-transparent sm:translate-y-24"
-          aria-hidden="true"
-        />
-
-        {/* Crewmates Row */}
-        <div className="relative z-10 flex flex-wrap items-end justify-center gap-x-1.5 gap-y-2.5 sm:gap-x-2 md:gap-x-2.5 lg:flex-nowrap lg:gap-x-2">
-          {lineup.map((member) => (
-            <div
-              key={member.key}
-              className={`flex flex-col items-center transition-transform duration-300 ${
-                member.isPlayer ? "z-20 scale-105 sm:scale-110" : "opacity-95"
+      {stage === "team" ? (
+        <>
+          {/* STAGE 1: CREWMATE / IMPOSTOR + There are X Impostors among us */}
+          <div className="relative z-10 flex flex-col items-center pt-4 text-center">
+            <h1
+              id="role-reveal-title"
+              className={`font-display text-5xl font-black tracking-[0.14em] uppercase au-text-outline sm:text-7xl ${
+                isImpostor ? "text-[#ef4444]" : "text-[#67f5ff]"
               }`}
             >
-              <CrewmateSilhouette
-                color={member.color}
-                size={member.isPlayer ? 70 : 48}
-                isPlayer={member.isPlayer}
-              />
-              <div className="mt-1.5 flex flex-col items-center">
-                <span
-                  className={`max-w-[56px] truncate text-[10px] font-extrabold tracking-wide au-text-outline-sm sm:max-w-[68px] sm:text-xs ${
-                    member.isPlayer ? "text-[#38e8ff]" : "text-slate-100"
-                  }`}
-                >
-                  {member.name}
-                </span>
-                {member.isPlayer && (
-                  <span className="mt-0.5 rounded bg-cyan-400/20 px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-widest text-cyan-200 uppercase">
-                    YOU
-                  </span>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+              {isImpostor ? "IMPOSTOR" : "CREWMATE"}
+            </h1>
+            <p className="mt-3 font-mono text-base font-bold text-white sm:text-2xl">
+              There are{" "}
+              <span className="font-black text-[#ef4444]">{impostorCount}</span>{" "}
+              <span className="font-black text-[#ef4444]">Impostors</span>{" "}
+              among us
+            </p>
+          </div>
 
-      {/* Bottom Action */}
-      <div className="relative z-10 mb-2 flex flex-col items-center gap-2 sm:mb-6">
-        <button
-          type="button"
-          onClick={handleStart}
-          className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl border-[3px] border-[#090d16] bg-[#38e8ff] px-8 py-3 font-display text-lg font-black tracking-wider text-[#06131f] shadow-[0_6px_0_#0b5e73,0_0_28px_rgba(56,232,255,0.4)] transition hover:bg-[#62efff] active:translate-y-0.5"
-        >
-          <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-          START MISSION
-        </button>
-        <p className="font-mono text-[11px] text-slate-400">
-          Complete tasks • Watch for suspicious behavior • Protect the crew
-        </p>
-      </div>
+          {/* Dramatic Spotlight + Crewmate Lineup */}
+          <div className="relative z-10 flex w-full max-w-4xl flex-col items-center justify-center">
+            <div
+              className="pointer-events-none absolute top-1/2 h-44 w-[92%] max-w-3xl -translate-y-1/2 rounded-full blur-2xl"
+              style={{
+                background: isImpostor
+                  ? "radial-gradient(ellipse at center, rgba(239,68,68,0.42) 0%, rgba(0,0,0,0) 72%)"
+                  : "radial-gradient(ellipse at center, rgba(103,245,255,0.36) 0%, rgba(0,0,0,0) 72%)",
+              }}
+              aria-hidden="true"
+            />
+            <div className="relative flex w-full items-end justify-center gap-0.5 sm:gap-1.5">
+              {lineup.map((member, index) => {
+                const centerIndex = Math.floor(lineup.length / 2);
+                const distanceFromCenter = Math.abs(index - centerIndex);
+                const translateY = distanceFromCenter * 3;
+                const scale = member.isPlayer
+                  ? 1.15
+                  : Math.max(0.7, 1 - distanceFromCenter * 0.04);
+
+                return (
+                  <div
+                    key={member.key}
+                    className={`flex flex-col items-center ${
+                      member.isPlayer ? "z-20 mx-0.5 sm:mx-1.5" : "z-10 -mx-1 sm:-mx-0.5"
+                    }`}
+                    style={{
+                      transform: `translateY(-${translateY}px) scale(${scale})`,
+                    }}
+                  >
+                    <CrewmateSilhouette
+                      color={member.color}
+                      size={member.isPlayer ? 82 : 58}
+                      isPlayer={member.isPlayer}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="relative z-10 pb-2">
+            <button
+              type="button"
+              onClick={() => {
+                sfx.playKeyBeep(740, 0.06);
+                setStage("role");
+              }}
+              className="rounded-xl border-2 border-white/25 bg-white/10 px-5 py-2 font-mono text-xs font-bold tracking-wider text-slate-200 transition hover:bg-white/20"
+            >
+              NEXT →
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          {/* STAGE 2: Your role is [Scientist / Engineer / Tracker / Crewmate / Impostor] */}
+          <div className="relative z-10 flex flex-col items-center pt-6 text-center">
+            <p
+              className={`font-mono text-xl font-bold sm:text-3xl ${
+                isImpostor ? "text-[#ef4444]" : "text-[#67f5ff]"
+              }`}
+            >
+              Your role is
+            </p>
+            <h1
+              id="role-reveal-title"
+              className={`mt-1 font-display text-5xl font-black tracking-wide au-text-outline sm:text-7xl ${
+                isImpostor ? "text-[#ef4444]" : "text-[#67f5ff]"
+              }`}
+            >
+              {roleLabel}
+            </h1>
+          </div>
+
+          <div className="relative z-10 flex flex-col items-center justify-center">
+            <div
+              className="pointer-events-none absolute h-48 w-48 rounded-full blur-2xl"
+              style={{
+                background: isImpostor
+                  ? "radial-gradient(circle, rgba(239,68,68,0.4) 0%, rgba(0,0,0,0) 70%)"
+                  : "radial-gradient(circle, rgba(103,245,255,0.35) 0%, rgba(0,0,0,0) 70%)",
+              }}
+              aria-hidden="true"
+            />
+            <div className="relative scale-125 sm:scale-150">
+              <CrewmateSilhouette color={playerColor} size={96} isPlayer />
+            </div>
+          </div>
+
+          <div className="relative z-10 flex flex-col items-center gap-4 pb-4 text-center">
+            <p
+              className={`font-mono text-base font-bold sm:text-2xl ${
+                isImpostor ? "text-[#fca5a5]" : "text-[#67f5ff]"
+              }`}
+            >
+              {roleDescription}
+            </p>
+            <button
+              type="button"
+              onClick={handleStart}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-[3px] border-[#0b0e14] bg-[#38e8ff] px-7 py-2.5 font-display text-base font-black tracking-wider text-[#06131f] shadow-[0_5px_0_#0b5e73] transition hover:bg-[#62efff] active:translate-y-0.5"
+            >
+              <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+              ENTER THE SKELD
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }

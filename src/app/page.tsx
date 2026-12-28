@@ -29,11 +29,13 @@ import { MeetingModal } from "@/components/hud/MeetingModal";
 import { VictoryFinale } from "@/components/hud/VictoryFinale";
 import { SkeldMapModal } from "@/components/hud/SkeldMapModal";
 import { KillCutscene } from "@/components/hud/KillCutscene";
+import { DropshipLobby } from "@/components/hud/DropshipLobby";
 
 const PLAYER_ROLES = ["IMPOSTOR", "CREWMATE", "SCIENTIST", "ENGINEER", "TRACKER"] as const;
 
 export default function HomePage() {
   const [unlocked, setUnlocked] = useState(false);
+  const [lobbyDone, setLobbyDone] = useState(false);
   const [shhhDone, setShhhDone] = useState(false);
   const [roleRevealed, setRoleRevealed] = useState(false);
   const [playerRole, setPlayerRole] = useState<string>("IMPOSTOR");
@@ -302,6 +304,7 @@ export default function HomePage() {
     setNearVentIdx(null);
     setMeetingSplash(null);
     setMeetingState(null);
+    setLobbyDone(false);
     setShhhDone(false);
     setRoleRevealed(false);
   };
@@ -309,6 +312,7 @@ export default function HomePage() {
   const allDone = completedTasks.length === 6 || impostorEjected;
   const isModalOpen =
     !unlocked ||
+    !lobbyDone ||
     !shhhDone ||
     !roleRevealed ||
     activeTask !== null ||
@@ -348,13 +352,24 @@ export default function HomePage() {
       {/* Airlock Keypad Lock */}
       {!unlocked && <KeypadLock onUnlock={() => setUnlocked(true)} />}
 
+      {/* Spaceship Dropship Lobby (7s countdown) */}
+      {unlocked && !lobbyDone && (
+        <DropshipLobby
+          playerName={MISSION_CONFIG.crewmateName}
+          playerColor={suitColor}
+          impostorCount={playerRole === "IMPOSTOR" ? 2 : 3}
+          bots={botsRef.current.map((b) => ({ name: b.name, color: b.color }))}
+          onComplete={() => setLobbyDone(true)}
+        />
+      )}
+
       {/* Iconic Among Us "Shhh!" Intro Screen */}
-      {unlocked && !shhhDone && (
+      {unlocked && lobbyDone && !shhhDone && (
         <ShhhIntro onComplete={() => setShhhDone(true)} />
       )}
 
       {/* Iconic Among Us Role Reveal Lineup Screen */}
-      {unlocked && shhhDone && !roleRevealed && (
+      {unlocked && lobbyDone && shhhDone && !roleRevealed && (
         <RoleReveal
           playerName={MISSION_CONFIG.crewmateName}
           playerColor={suitColor}
