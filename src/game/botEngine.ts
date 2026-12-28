@@ -364,7 +364,7 @@ const CREW_ROLE_POOL: AmongUsRole[] = [
 ];
 
 let lastKillTime = 0;
-let nextKillCooldown = 12;
+let nextKillCooldown = 18;
 const lastVentTimes = new Map<string, number>();
 const nextVentCooldowns = new Map<string, number>();
 
@@ -426,12 +426,12 @@ export function updateBots(
 ): { reportedBy: BotPlayer; body: DeadBody } | null {
   if (gameTime < lastKillTime) {
     lastKillTime = 0;
-    nextKillCooldown = 10 + Math.random() * 4;
+    nextKillCooldown = 18 + Math.random() * 6;
     lastVentTimes.clear();
     nextVentCooldowns.clear();
   }
 
-  const botSpeedBase = 165;
+  const botSpeedBase = 125;
 
   for (const bot of bots) {
     if (!bot.alive || bot.route.length === 0) {
@@ -548,8 +548,8 @@ export function updateBots(
     }
   }
 
-  // Bot Body Reporting: alive non-Impostor walks within 85px of an unreported body after 6s
-  if (gameTime > 6) {
+  // Bot Body Reporting: alive non-Impostor walks within 85px of an unreported body after 12s
+  if (gameTime > 12) {
     for (const bot of bots) {
       if (!bot.alive || bot.isImpostor) continue;
       const body = bodies.find(
@@ -563,7 +563,7 @@ export function updateBots(
   }
 
   // Impostor elimination logic (max 5 kills total across 15-player round, never kill human player)
-  if (bodies.length >= 5 || gameTime - lastKillTime < nextKillCooldown) {
+  if (bodies.length >= 5 || gameTime < 15 || gameTime - lastKillTime < nextKillCooldown) {
     return null;
   }
 
@@ -615,22 +615,12 @@ export function updateBots(
     reported: false,
   });
 
-  // Impostor slips away toward next waypoint
+  // Impostor walks away naturally toward next waypoint (no teleport hop)
   killer.waypointIdx = (killer.waypointIdx + 1) % killer.route.length;
-  const escapeTarget = killer.route[killer.waypointIdx];
-  const ex = escapeTarget.x - killer.x;
-  const ey = escapeTarget.y - killer.y;
-  const ed = Math.hypot(ex, ey);
-  if (ed > 1) {
-    const hop = Math.min(ed, 110);
-    killer.x += (ex / ed) * hop;
-    killer.y += (ey / ed) * hop;
-    if (Math.abs(ex) > 0.5) killer.facing = ex >= 0 ? 1 : -1;
-  }
-  killer.pauseTimer = 0;
+  killer.pauseTimer = 0.25;
 
   lastKillTime = gameTime;
-  nextKillCooldown = 10 + Math.random() * 4;
+  nextKillCooldown = 22 + Math.random() * 8;
   return null;
 }
 

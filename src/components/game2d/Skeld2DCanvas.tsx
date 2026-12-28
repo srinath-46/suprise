@@ -339,8 +339,10 @@ export function Skeld2DCanvas({
         propsRef.current.onNearStationChange(nearest);
       }
 
-      // 1b. AI Bots Update & Nearest Unreported Dead Body Check
-      propsRef.current.onUpdateBots?.(dt, p.x, p.y);
+      // 1b. AI Bots Update & Nearest Unreported Dead Body Check (only when active gameplay is running)
+      if (!modalOpen) {
+        propsRef.current.onUpdateBots?.(dt, p.x, p.y);
+      }
 
       const bodies = propsRef.current.bodiesRef?.current ?? [];
       let nearestBody: DeadBody | null = null;
