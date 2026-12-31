@@ -117,13 +117,14 @@ export const MISSION_CONFIG = {
   ] as MemoryItem[],
 
   newYearLetter: {
-    headline: "Happy New Year 2027!",
-    subline: "CREWMATES WIN — MISSION ACCOMPLISHED",
+    headline: "Happy New Year 2027, Suzume 💫",
+    subline: "A NEW JOURNEY WITH YOU 💕",
     paragraphs: [
-      "Another year is about to begin, and out of every person in this huge galaxy, you are still my favorite crewmate.",
-      "Thank you for being genuine, warm, and endlessly special. No matter what tasks or challenges 2027 brings, I'm rooting for your dreams every single step of the way.",
-      "Here's to more laughs, late-night talks, chasing our goals, and making 2027 unforgettable.",
+      "My dear Sushmiiiii 🤗❤️, thank you for coming into my life. In this last year I lost many things, but the best I got back is \"U\" 🤌🫂.",
+      "You have always been by my side, and I will never lose you in any situation. I wish that I could live a happy life with you forever ♾️ — I dream of it daily 💕.",
+      "I have made many mistakes and hurt you a lot, sorry for it 😣😣, but I am trying to change into the man you wish for... Please give me some time and have trust in me, Sushmi 😭.",
+      "We both can grow, fulfill our responsibilities, and after convincing our parents, one fine day I will marry my girl with the fullest happiness. I LOVE U Muttagoose 🩵😘🤌 Happy New Year, Suzume 💫💫💫 — a new journey with you 💕.",
     ],
-    signOff: "— Your Co-Pilot",
+    signOff: "— Yours Forever, Tobi 🩵",
   },
 };
