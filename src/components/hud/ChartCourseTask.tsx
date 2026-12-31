@@ -129,7 +129,7 @@ export function ChartCourseTask({
       className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 p-3 backdrop-blur-[2px]"
     >
       {/* Navigation Console */}
-      <div className="relative w-full max-w-md rounded-2xl border-4 border-[#1c2b3a] bg-gradient-to-b from-[#3c4d63] via-[#2a3647] to-[#1e2633] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+      <div className="relative max-h-[94dvh] w-full max-w-md overflow-y-auto rounded-2xl border-4 border-[#1c2b3a] bg-gradient-to-b from-[#3c4d63] via-[#2a3647] to-[#1e2633] p-3 shadow-[0_24px_60px_rgba(0,0,0,0.85)] sm:p-4">
         {/* Corner Rivets */}
         <span aria-hidden="true" className="absolute left-2.5 top-2.5 h-2.5 w-2.5 rounded-full border border-slate-900 bg-slate-300/80" />
         <span aria-hidden="true" className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full border border-slate-900 bg-slate-300/80" />

@@ -101,7 +101,7 @@ export function ShhhIntro({ onComplete }: ShhhIntroProps) {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
-          className="drop-shadow-[0_14px_34px_rgba(0,0,0,0.85)] sm:h-[260px] sm:w-[224px]"
+          className="h-36 w-32 drop-shadow-[0_14px_34px_rgba(0,0,0,0.85)] sm:h-[240px] sm:w-[210px]"
         >
           {/* Backpack */}
           <rect
@@ -184,7 +184,7 @@ export function ShhhIntro({ onComplete }: ShhhIntroProps) {
         </svg>
 
         {/* Bold "Shhh!" Title */}
-        <h1 className="mt-2 font-display text-6xl font-black tracking-tight text-white italic au-text-outline sm:text-8xl">
+        <h1 className="mt-1 font-display text-5xl font-black tracking-tight text-white italic au-text-outline sm:mt-2 sm:text-8xl">
           Shhh!
         </h1>
       </div>
@@ -196,7 +196,7 @@ export function ShhhIntro({ onComplete }: ShhhIntroProps) {
           e.stopPropagation();
           triggerComplete();
         }}
-        className="hud-pulse relative z-10 mt-10 rounded-full border border-white/20 bg-white/10 px-5 py-2 font-mono text-xs font-bold tracking-[0.26em] text-slate-200 uppercase backdrop-blur-sm transition hover:bg-white/20"
+        className="hud-pulse relative z-10 mt-3 rounded-full border border-white/20 bg-white/10 px-5 py-1.5 font-mono text-[11px] font-bold tracking-[0.24em] text-slate-200 uppercase backdrop-blur-sm transition hover:bg-white/20 sm:mt-8 sm:py-2 sm:text-xs"
       >
         TAP TO CONTINUE
       </button>

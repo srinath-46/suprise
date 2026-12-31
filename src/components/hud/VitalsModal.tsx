@@ -167,19 +167,19 @@ export function VitalsModal({
 
       {/* Tablet Outer Bezel */}
       <div
-        className="relative w-full max-w-4xl rounded-2xl border-[4px] border-[#1f2937] bg-[#0b1315] p-3 shadow-[0_24px_60px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-4"
+        className="relative max-h-[94dvh] w-full max-w-4xl overflow-hidden rounded-2xl border-[4px] border-[#1f2937] bg-[#0b1315] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-4"
         onClick={(e) => e.stopPropagation()}
       >
         {/* CRT Screen */}
         <div
-          className="relative overflow-hidden rounded-xl border-2 border-emerald-500/35 bg-[#031714] p-4 text-emerald-100 shadow-[inset_0_0_40px_rgba(16,185,129,0.14)] sm:p-5"
+          className="relative overflow-hidden rounded-xl border-2 border-emerald-500/35 bg-[#031714] p-2.5 text-emerald-100 shadow-[inset_0_0_40px_rgba(16,185,129,0.14)] sm:p-5"
           style={{
             backgroundImage:
               "repeating-linear-gradient(0deg, rgba(16,185,129,0.05) 0px, rgba(16,185,129,0.05) 1px, transparent 1px, transparent 3px)",
           }}
         >
           {/* Header */}
-          <div className="mb-4 flex items-center justify-between border-b border-emerald-500/30 pb-3">
+          <div className="mb-2 flex items-center justify-between border-b border-emerald-500/30 pb-2 sm:mb-4 sm:pb-3">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-400/40 bg-emerald-500/15 text-emerald-300">
                 <Activity className="h-5 w-5" aria-hidden="true" />
@@ -208,11 +208,11 @@ export function VitalsModal({
           </div>
 
           {/* Scrollable 2-3 Column Grid of All 15 Players */}
-          <div className="grid max-h-[60vh] grid-cols-1 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid max-h-[68dvh] grid-cols-2 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-3 sm:gap-2.5">
             {crewList.map((member, idx) => (
               <div
                 key={member.id}
-                className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 transition ${
+                className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 transition sm:gap-2.5 sm:px-3 sm:py-2 ${
                   member.alive
                     ? "border-emerald-500/35 bg-[#06241f]/90"
                     : "border-red-500/40 bg-[#220a0d]/85"

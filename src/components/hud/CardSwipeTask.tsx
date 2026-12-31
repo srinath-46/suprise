@@ -85,7 +85,7 @@ export function CardSwipeTask({ isCompleted, onComplete, onClose }: CardSwipeTas
       aria-label="Admin Swipe Card Task"
       className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 p-3 backdrop-blur-[2px]"
     >
-      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border-4 border-[#272d38] bg-[#1a202c] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+      <div className="relative max-h-[94dvh] w-full max-w-md overflow-y-auto rounded-2xl border-4 border-[#272d38] bg-[#1a202c] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
         {/* Top Close Bar */}
         <div className="flex items-center justify-between border-b-2 border-[#2d3544] bg-[#232a36] px-4 py-2">
           <span className="font-mono text-xs font-bold tracking-widest text-slate-300">

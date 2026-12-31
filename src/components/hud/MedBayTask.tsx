@@ -53,7 +53,7 @@ export function MedBayTask({
       className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 p-3 backdrop-blur-[2px]"
     >
       {/* Olive / Dark-Green CRT Terminal Outer Frame */}
-      <div className="relative w-full max-w-lg rounded-2xl border-4 border-[#3c4d38] bg-gradient-to-b from-[#495c44] to-[#2e3b2b] p-3.5 shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+      <div className="relative max-h-[94dvh] w-full max-w-lg overflow-y-auto rounded-2xl border-4 border-[#3c4d38] bg-gradient-to-b from-[#495c44] to-[#2e3b2b] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.85)] sm:p-3.5">
         {/* Top Terminal Bar */}
         <div className="mb-3 flex items-center justify-between border-b-2 border-[#232e20] pb-2">
           <div className="flex items-center gap-2">

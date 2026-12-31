@@ -124,7 +124,7 @@ export function WiringTask({ isCompleted, onComplete, onClose }: WiringTaskProps
       className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 p-3 backdrop-blur-[2px]"
     >
       {/* Brushed-Metal Electrical Panel */}
-      <div className="relative w-full max-w-md rounded-2xl border-4 border-[#2b313c] bg-gradient-to-b from-[#697282] via-[#4b5362] to-[#363d49] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+      <div className="relative max-h-[94dvh] w-full max-w-md overflow-y-auto rounded-2xl border-4 border-[#2b313c] bg-gradient-to-b from-[#697282] via-[#4b5362] to-[#363d49] p-3 shadow-[0_24px_60px_rgba(0,0,0,0.85)] sm:p-4">
         {/* Corner Rivets */}
         <span aria-hidden="true" className="absolute left-2.5 top-2.5 h-2.5 w-2.5 rounded-full border border-slate-900 bg-slate-300/80" />
         <span aria-hidden="true" className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full border border-slate-900 bg-slate-300/80" />

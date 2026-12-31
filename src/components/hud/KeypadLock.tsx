@@ -59,16 +59,16 @@ export function KeypadLock({ onUnlock }: KeypadLockProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#050814]/95 p-2 backdrop-blur-md sm:p-4">
-      <div className="w-full max-w-xs rounded-2xl border-4 border-slate-600 bg-[#1a2234] p-3.5 shadow-2xl sm:max-w-sm sm:p-6">
+      <div className="w-full max-w-xs rounded-2xl border-4 border-slate-600 bg-[#1a2234] p-3 shadow-2xl sm:max-w-xl sm:p-5">
         {/* Header */}
-        <div className="mb-2.5 flex items-center justify-between border-b border-slate-700 pb-2 sm:mb-4 sm:pb-3">
+        <div className="mb-2.5 flex items-center justify-between border-b border-slate-700 pb-2 sm:mb-4 sm:pb-2.5">
           <div className="flex items-center gap-2">
             {status === "granted" ? (
-              <ShieldCheck className="h-5 w-5 text-[#39e75f]" aria-hidden="true" />
+              <ShieldCheck className="h-4 w-4 text-[#39e75f] sm:h-5 sm:w-5" aria-hidden="true" />
             ) : (
-              <Lock className="h-5 w-5 text-[#38e8ff]" aria-hidden="true" />
+              <Lock className="h-4 w-4 text-[#38e8ff] sm:h-5 sm:w-5" aria-hidden="true" />
             )}
-            <span className="font-mono text-xs font-bold tracking-widest text-slate-300">
+            <span className="font-mono text-[11px] font-bold tracking-widest text-slate-300 sm:text-xs">
               SKELD AIRLOCK // 2027
             </span>
           </div>
@@ -83,30 +83,35 @@ export function KeypadLock({ onUnlock }: KeypadLockProps) {
           />
         </div>
 
-        {/* LED Screen */}
-        <div
-          className={`mb-2.5 rounded-xl border-2 px-3 py-1.5 text-center font-mono transition-colors sm:mb-4 sm:px-4 sm:py-3 ${
-            status === "granted"
-              ? "border-[#39e75f] bg-[#0b2914] text-[#39e75f]"
-              : status === "error"
-                ? "border-red-500 bg-red-950/60 text-red-400"
-                : "border-cyan-500/50 bg-[#081321] text-[#38e8ff]"
-          }`}
-        >
-          <div className="text-[10px] uppercase tracking-wider opacity-80 sm:text-xs">
-            {status === "granted"
-              ? "ACCESS GRANTED"
-              : status === "error"
-                ? "INVALID CODE"
-                : "ENTER PASSCODE"}
+        {/* Side-by-side in landscape so keypad never clips vertically */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-center sm:gap-5">
+          {/* LED Screen */}
+          <div
+            className={`rounded-xl border-2 px-3 py-2 text-center font-mono transition-colors sm:py-5 ${
+              status === "granted"
+                ? "border-[#39e75f] bg-[#0b2914] text-[#39e75f]"
+                : status === "error"
+                  ? "border-red-500 bg-red-950/60 text-red-400"
+                  : "border-cyan-500/50 bg-[#081321] text-[#38e8ff]"
+            }`}
+          >
+            <div className="text-[10px] uppercase tracking-wider opacity-80 sm:text-xs">
+              {status === "granted"
+                ? "ACCESS GRANTED"
+                : status === "error"
+                  ? "INVALID CODE"
+                  : "ENTER PASSCODE"}
+            </div>
+            <div className="mt-1 text-2xl font-bold tracking-[0.45em] sm:mt-2 sm:text-3xl">
+              {code.padEnd(4, "•")}
+            </div>
+            <p className="mt-2 font-mono text-[10px] text-slate-400 sm:text-xs">
+              {MISSION_CONFIG.passcodeHint}
+            </p>
           </div>
-          <div className="mt-0.5 text-2xl font-bold tracking-[0.45em] sm:mt-1 sm:text-3xl">
-            {code.padEnd(4, "•")}
-          </div>
-        </div>
 
-        {/* Keypad Grid */}
-        <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
+          {/* Keypad Grid */}
+          <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
           {keys.map((key) => (
             <button
               key={key}
@@ -136,11 +141,8 @@ export function KeypadLock({ onUnlock }: KeypadLockProps) {
               {key}
             </button>
           ))}
+          </div>
         </div>
-
-        <p className="mt-4 text-center font-mono text-xs text-slate-400">
-          {MISSION_CONFIG.passcodeHint}
-        </p>
       </div>
     </div>
   );
