@@ -40,7 +40,7 @@ export function MemoriesTask({ isCompleted, onComplete, onClose }: MemoriesTaskP
       className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 p-3 backdrop-blur-[2px]"
     >
       {/* Grey CRT Security Monitor Frame */}
-      <div className="relative w-full max-w-xl rounded-2xl border-4 border-[#3a4250] bg-gradient-to-b from-[#6e7787] via-[#555e6d] to-[#3f4754] p-3.5 shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+      <div className="relative max-h-[94dvh] w-full max-w-xl overflow-y-auto rounded-2xl border-4 border-[#3a4250] bg-gradient-to-b from-[#6e7787] via-[#555e6d] to-[#3f4754] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.85)] sm:p-3.5">
         {/* Top Bezel Header */}
         <div className="mb-3 flex items-center justify-between border-b-2 border-[#2f3642] pb-2">
           <div className="flex items-center gap-2.5">
@@ -87,7 +87,7 @@ export function MemoriesTask({ isCompleted, onComplete, onClose }: MemoriesTaskP
             </div>
 
             <div
-              className="mb-2.5 flex h-44 items-center justify-center overflow-hidden rounded border-2 bg-slate-950/90 p-1.5 text-center sm:h-52"
+              className="mb-2 flex h-32 items-center justify-center overflow-hidden rounded border-2 bg-slate-950/90 p-1 text-center sm:mb-2.5 sm:h-52 sm:p-1.5"
               style={{ borderColor: `${current.accentColor}66` }}
             >
               {current.imageUrl ? (

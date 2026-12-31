@@ -58,10 +58,10 @@ export function KeypadLock({ onUnlock }: KeypadLockProps) {
   const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "OK"];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050814]/95 p-4 backdrop-blur-md">
-      <div className="w-full max-w-sm rounded-2xl border-4 border-slate-600 bg-[#1a2234] p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#050814]/95 p-2 backdrop-blur-md sm:p-4">
+      <div className="w-full max-w-xs rounded-2xl border-4 border-slate-600 bg-[#1a2234] p-3.5 shadow-2xl sm:max-w-sm sm:p-6">
         {/* Header */}
-        <div className="mb-4 flex items-center justify-between border-b border-slate-700 pb-3">
+        <div className="mb-2.5 flex items-center justify-between border-b border-slate-700 pb-2 sm:mb-4 sm:pb-3">
           <div className="flex items-center gap-2">
             {status === "granted" ? (
               <ShieldCheck className="h-5 w-5 text-[#39e75f]" aria-hidden="true" />
@@ -85,7 +85,7 @@ export function KeypadLock({ onUnlock }: KeypadLockProps) {
 
         {/* LED Screen */}
         <div
-          className={`mb-4 rounded-xl border-2 px-4 py-3 text-center font-mono transition-colors ${
+          className={`mb-2.5 rounded-xl border-2 px-3 py-1.5 text-center font-mono transition-colors sm:mb-4 sm:px-4 sm:py-3 ${
             status === "granted"
               ? "border-[#39e75f] bg-[#0b2914] text-[#39e75f]"
               : status === "error"
@@ -93,20 +93,20 @@ export function KeypadLock({ onUnlock }: KeypadLockProps) {
                 : "border-cyan-500/50 bg-[#081321] text-[#38e8ff]"
           }`}
         >
-          <div className="text-xs uppercase tracking-wider opacity-80">
+          <div className="text-[10px] uppercase tracking-wider opacity-80 sm:text-xs">
             {status === "granted"
               ? "ACCESS GRANTED"
               : status === "error"
                 ? "INVALID CODE"
                 : "ENTER PASSCODE"}
           </div>
-          <div className="mt-1 text-3xl font-bold tracking-[0.45em]">
+          <div className="mt-0.5 text-2xl font-bold tracking-[0.45em] sm:mt-1 sm:text-3xl">
             {code.padEnd(4, "•")}
           </div>
         </div>
 
         {/* Keypad Grid */}
-        <div className="grid grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
           {keys.map((key) => (
             <button
               key={key}
@@ -125,7 +125,7 @@ export function KeypadLock({ onUnlock }: KeypadLockProps) {
                   }
                 } else handleDigit(key);
               }}
-              className={`min-h-[52px] rounded-xl border-2 font-mono text-lg font-bold transition active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#38e8ff] ${
+              className={`min-h-[40px] rounded-xl border-2 font-mono text-base font-bold transition active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#38e8ff] sm:min-h-[52px] sm:text-lg ${
                 key === "C"
                   ? "border-red-500/40 bg-red-950/40 text-red-300 hover:bg-red-900/50"
                   : key === "OK"

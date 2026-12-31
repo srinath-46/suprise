@@ -603,16 +603,12 @@ export function DropshipLobby({
       />
 
       {/* Top-Left Game Settings Overlay */}
-      <div className="pointer-events-none absolute left-3 top-3 z-20 rounded-xl bg-black/50 px-3 py-2 font-mono text-[10px] leading-relaxed text-slate-100 backdrop-blur-xs sm:left-6 sm:top-5 sm:text-xs">
-        <p className="font-black text-white">Recommended Settings</p>
-        <p>Map: The Skeld</p>
-        <p># Impostors: {impostorCount}</p>
-        <p>Confirm Ejects: On</p>
-        <p>Kill Cooldown: 8s</p>
-        <p>Player Speed: 1x</p>
-        <p>Crewmate Vision: 1x</p>
-        <p>Scientist / Engineer / Tracker: Active</p>
-        <p className="mt-1 text-cyan-300 font-bold">Move: WASD / Arrow Keys</p>
+      <div className="pointer-events-none absolute left-2 top-2 z-20 rounded-xl bg-black/50 px-2.5 py-1.5 font-mono text-[9px] leading-snug text-slate-100 backdrop-blur-xs sm:left-6 sm:top-5 sm:px-3 sm:py-2 sm:text-xs sm:leading-relaxed">
+        <p className="font-black text-white">The Skeld • {impostorCount} Impostors</p>
+        <p className="hidden sm:block">Confirm Ejects: On</p>
+        <p className="hidden sm:block">Kill Cooldown: 8s</p>
+        <p className="hidden sm:block">Player Speed: 1x</p>
+        <p className="hidden sm:block">Scientist / Engineer / Tracker: Active</p>
       </div>
 
       {/* Top-Right Starting Countdown Pill */}

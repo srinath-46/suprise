@@ -615,17 +615,17 @@ export function MeetingModal({
     >
       {/* Classic Among Us Colored Tablet Bezel with Left Pill Button */}
       <div
-        className="relative flex max-h-[94vh] w-full max-w-5xl items-stretch rounded-[32px] border-[5px] border-[#0b0e14] py-3 pl-9 pr-4 shadow-[0_24px_60px_rgba(0,0,0,0.88),inset_0_3px_0_rgba(255,255,255,0.45)] sm:py-4 sm:pl-12 sm:pr-5"
+        className="relative flex max-h-[94dvh] w-full max-w-5xl items-stretch rounded-[24px] border-[4px] border-[#0b0e14] py-2 pl-7 pr-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.88),inset_0_3px_0_rgba(255,255,255,0.45)] sm:rounded-[32px] sm:border-[5px] sm:py-4 sm:pl-12 sm:pr-5"
         style={{ backgroundColor: tabletBezelBg }}
       >
         {/* Left Pill Home Button */}
         <div
-          className="absolute left-2.5 top-1/2 h-16 w-4 -translate-y-1/2 rounded-full border-[3px] border-[#0b0e14] bg-white/45 shadow-inner sm:left-3.5 sm:h-20 sm:w-5"
+          className="absolute left-1.5 top-1/2 h-12 w-3 -translate-y-1/2 rounded-full border-[2.5px] border-[#0b0e14] bg-white/45 shadow-inner sm:left-3.5 sm:h-20 sm:w-5 sm:border-[3px]"
           aria-hidden="true"
         />
 
         {/* Inner Dark Slate Screen */}
-        <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border-[4px] border-[#0b0e14] bg-gradient-to-b from-[#69737d] to-[#525b65] px-3 py-3 sm:px-5 sm:py-4">
+        <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border-[3px] border-[#0b0e14] bg-gradient-to-b from-[#69737d] to-[#525b65] px-2.5 py-2 sm:rounded-2xl sm:border-[4px] sm:px-5 sm:py-4">
           {/* Top Status & Header Bar */}
           <div className="relative z-10 mb-3 flex items-center justify-between gap-2">
             {/* Signal Bars */}
@@ -684,9 +684,9 @@ export function MeetingModal({
           </div>
 
           {/* 3-Column Nameplate Grid */}
-          <div className="relative z-10 grid min-h-0 flex-1 grid-cols-1 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="relative z-10 grid min-h-0 flex-1 grid-cols-2 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-3 sm:gap-2.5">
             {/* Human Player Card (YOU) */}
-            <div className="relative flex min-h-[68px] flex-col justify-center rounded-xl border-[3px] border-[#0b0e14] bg-[#f4f6f8] px-3 py-1.5 shadow-[0_3px_0_#334155]">
+            <div className="relative flex min-h-[48px] flex-col justify-center rounded-xl border-[2.5px] border-[#0b0e14] bg-[#f4f6f8] px-2 py-1 shadow-[0_2px_0_#334155] sm:min-h-[68px] sm:border-[3px] sm:px-3 sm:py-1.5 sm:shadow-[0_3px_0_#334155]">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <div className="relative shrink-0">
@@ -751,7 +751,7 @@ export function MeetingModal({
               return (
                 <div
                   key={bot.id}
-                  className={`relative flex min-h-[68px] flex-col justify-center rounded-xl border-[3px] px-3 py-1.5 transition ${
+                  className={`relative flex min-h-[48px] flex-col justify-center rounded-xl border-[2.5px] px-2 py-1 transition sm:min-h-[68px] sm:border-[3px] sm:px-3 sm:py-1.5 ${
                     isDead
                       ? "border-[#0b0e14] bg-[#8c959e]/80 opacity-80"
                       : isSelected

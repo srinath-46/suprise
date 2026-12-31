@@ -104,16 +104,16 @@ export function GameHUD({
       {/* Top Bar */}
       <div className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-start justify-between gap-2 p-2 md:p-4">
         {/* Authentic Among Us Top-Left Task Bar + Task List */}
-        <div className="pointer-events-auto w-full max-w-[205px] space-y-1 sm:max-w-[250px] sm:space-y-1.5">
+        <div className="pointer-events-auto w-full max-w-[170px] space-y-1 sm:max-w-[250px] sm:space-y-1.5">
           {/* Green Segmented Progress Bar */}
-          <div className="rounded-lg border-[3px] border-[#0b0e14] bg-[#2a313d]/90 p-1.5 shadow-lg">
-            <div className="mb-1 flex items-center justify-between px-0.5 text-[11px] font-bold tracking-wide text-white au-text-outline-sm">
-              <span>TOTAL TASKS COMPLETED</span>
+          <div className="rounded-lg border-[2.5px] border-[#0b0e14] bg-[#2a313d]/90 p-1 shadow-lg sm:border-[3px] sm:p-1.5">
+            <div className="mb-0.5 flex items-center justify-between px-0.5 text-[9px] font-bold tracking-wide text-white au-text-outline-sm sm:mb-1 sm:text-[11px]">
+              <span>TASKS</span>
               <span className="text-[#39e75f]">
                 {completedTasks.length}/{TASK_LIST.length}
               </span>
             </div>
-            <div className="relative h-4 w-full overflow-hidden rounded border-2 border-[#0b0e14] bg-[#161a22]">
+            <div className="relative h-2.5 w-full overflow-hidden rounded border-2 border-[#0b0e14] bg-[#161a22] sm:h-4">
               <div
                 className="h-full bg-[#38d94b] transition-[width] duration-300"
                 style={{ width: `${(completedTasks.length / TASK_LIST.length) * 100}%` }}
@@ -131,20 +131,20 @@ export function GameHUD({
           </div>
 
           {/* Translucent Olive-Grey Task List */}
-          <div className="rounded-lg border-2 border-[#0b0e14]/80 bg-[#232933]/75 px-2.5 py-2 shadow-md">
+          <div className="rounded-lg border-2 border-[#0b0e14]/80 bg-[#232933]/75 px-2 py-1 shadow-md sm:px-2.5 sm:py-2">
             {playerRole === "IMPOSTOR" && (
-              <div className="mb-1 font-mono text-[10px] font-black text-red-400">
-                FAKE TASKS (OR ELIMINATE CREW):
+              <div className="mb-0.5 font-mono text-[8px] font-black text-red-400 sm:mb-1 sm:text-[10px]">
+                FAKE TASKS (OR ELIMINATE):
               </div>
             )}
-            <ul className="space-y-1">
+            <ul className="space-y-0.5 sm:space-y-1">
               {TASK_LIST.map((task) => {
                 const done = completedTasks.includes(task.id);
                 const active = activeTask === task.id;
                 return (
                   <li
                     key={task.id}
-                    className={`text-xs font-bold au-text-outline-sm ${
+                    className={`text-[9px] leading-tight font-bold au-text-outline-sm sm:text-xs ${
                       done
                         ? "text-[#38d94b]"
                         : active
@@ -157,7 +157,7 @@ export function GameHUD({
                 );
               })}
             </ul>
-            <div className="mt-2 flex items-center justify-between border-t border-slate-700/80 pt-1.5 font-mono text-[10px] text-slate-300">
+            <div className="mt-1 hidden items-center justify-between border-t border-slate-700/80 pt-1 font-mono text-[10px] text-slate-300 sm:flex">
               <span>ROLE: <strong className="text-[#38e8ff]">{playerRole}</strong></span>
               <span className="text-slate-400">WASD • E</span>
             </div>
@@ -166,9 +166,9 @@ export function GameHUD({
 
         {/* Top-Right: Authentic Circular Among Us Map / Sound / Countdown */}
         <div className="pointer-events-auto flex flex-col items-end gap-2">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {/* 2027 Countdown Badge */}
-            <div className="rounded-full border-[3px] border-[#0b0e14] bg-[#2a313d]/90 px-3 py-1.5 font-mono text-xs font-bold text-[#f5c451] shadow-lg au-text-outline-sm">
+            <div className="rounded-full border-[2.5px] border-[#0b0e14] bg-[#2a313d]/90 px-2 py-1 font-mono text-[10px] font-bold text-[#f5c451] shadow-lg au-text-outline-sm sm:border-[3px] sm:px-3 sm:py-1.5 sm:text-xs">
               {countdown}
             </div>
 
@@ -177,9 +177,9 @@ export function GameHUD({
               type="button"
               onClick={onOpenMap}
               aria-label="Open Skeld Ship Map"
-              className="flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-[#0b0e14] bg-[#8b9bb4] text-[#0b0e14] shadow-lg transition hover:bg-[#a9b8cf] active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-full border-[2.5px] border-[#0b0e14] bg-[#8b9bb4] text-[#0b0e14] shadow-lg transition hover:bg-[#a9b8cf] active:scale-95 sm:h-12 sm:w-12 sm:border-[3px]"
             >
-              <MapIcon className="h-6 w-6 stroke-[2.4]" aria-hidden="true" />
+              <MapIcon className="h-4 w-4 stroke-[2.4] sm:h-6 sm:w-6" aria-hidden="true" />
             </button>
 
             {/* Circular Sound Button */}
@@ -187,12 +187,12 @@ export function GameHUD({
               type="button"
               onClick={onToggleSound}
               aria-label={soundOn ? "Mute sound effects" : "Enable sound effects"}
-              className="flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-[#0b0e14] bg-[#8b9bb4] text-[#0b0e14] shadow-lg transition hover:bg-[#a9b8cf] active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-full border-[2.5px] border-[#0b0e14] bg-[#8b9bb4] text-[#0b0e14] shadow-lg transition hover:bg-[#a9b8cf] active:scale-95 sm:h-12 sm:w-12 sm:border-[3px]"
             >
               {soundOn ? (
-                <Volume2 className="h-6 w-6 stroke-[2.4]" />
+                <Volume2 className="h-4 w-4 stroke-[2.4] sm:h-6 sm:w-6" />
               ) : (
-                <VolumeX className="h-6 w-6 stroke-[2.4]" />
+                <VolumeX className="h-4 w-4 stroke-[2.4] sm:h-6 sm:w-6" />
               )}
             </button>
           </div>
@@ -201,8 +201,8 @@ export function GameHUD({
 
       {/* Bottom-Center: Iconic Among Us Room Name Banner */}
       {!activeTask && !showFinale && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-6 z-20 flex justify-center">
-          <div className="text-xl font-bold tracking-wider text-white au-text-outline md:text-2xl">
+        <div className="pointer-events-none fixed inset-x-0 bottom-2 z-20 flex justify-center sm:bottom-6">
+          <div className="text-base font-bold tracking-wider text-white au-text-outline sm:text-xl md:text-2xl">
             {currentRoom}
           </div>
         </div>
