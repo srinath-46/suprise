@@ -86,6 +86,17 @@ export default function HomePage() {
   const playerPosRef = useRef<{ x: number; y: number }>({ ...SPAWN_POINT });
   const ventHopTriggerRef = useRef<(() => void) | null>(null);
   const gameTimeRef = useRef(0);
+  const lightsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const triggerLightsSabotage = useCallback(() => {
+    sfx.playEmergencyAlarm();
+    setLightsSabotaged(true);
+    if (lightsTimerRef.current) clearTimeout(lightsTimerRef.current);
+    lightsTimerRef.current = setTimeout(() => {
+      lightsTimerRef.current = null;
+      setLightsSabotaged(false);
+    }, 14000);
+  }, []);
 
   useEffect(() => {
     const pickedRole = PLAYER_ROLES[Math.floor(Math.random() * PLAYER_ROLES.length)];
@@ -104,11 +115,9 @@ export default function HomePage() {
 
   const handleSabotage = useCallback(() => {
     if (playerRole !== "IMPOSTOR" || lightsSabotaged || sabotageCooldown > 0) return;
-    sfx.playEmergencyAlarm();
-    setLightsSabotaged(true);
+    triggerLightsSabotage();
     setSabotageCooldown(22);
-    setTimeout(() => setLightsSabotaged(false), 14000);
-  }, [playerRole, lightsSabotaged, sabotageCooldown]);
+  }, [playerRole, lightsSabotaged, sabotageCooldown, triggerLightsSabotage]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -170,6 +179,11 @@ export default function HomePage() {
       });
       setNearBody(null);
       setActiveTask(null);
+      if (lightsTimerRef.current) {
+        clearTimeout(lightsTimerRef.current);
+        lightsTimerRef.current = null;
+      }
+      setLightsSabotaged(false);
       setMeetingSplash({
         reason,
         reporterName: reporter?.name ?? MISSION_CONFIG.crewmateName,
@@ -198,21 +212,25 @@ export default function HomePage() {
   const handleUpdateBots = useCallback(
     (dt: number, px: number, py: number) => {
       gameTimeRef.current += dt;
-      const report = updateBots(
+      const tick = updateBots(
         botsRef.current,
         bodiesRef.current,
         dt,
         { x: px, y: py },
-        gameTimeRef.current
+        gameTimeRef.current,
+        lightsSabotaged
       );
-      if (report) {
-        openMeeting("body", report.body, {
-          name: report.reportedBy.name,
-          color: report.reportedBy.color,
+      if (tick?.sabotageLights && !lightsSabotaged) {
+        triggerLightsSabotage();
+      }
+      if (tick?.reportedBy && tick?.body) {
+        openMeeting("body", tick.body, {
+          name: tick.reportedBy.name,
+          color: tick.reportedBy.color,
         });
       }
     },
-    [openMeeting]
+    [lightsSabotaged, openMeeting, triggerLightsSabotage]
   );
 
   const handleVoteResult = (ejectedId: string | null) => {

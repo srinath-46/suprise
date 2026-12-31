@@ -366,6 +366,8 @@ const CREW_ROLE_POOL: AmongUsRole[] = [
 
 let lastKillTime = 0;
 let nextKillCooldown = 18;
+let lastSabotageTime = 0;
+let nextSabotageCooldown = 24;
 const lastVentTimes = new Map<string, number>();
 const nextVentCooldowns = new Map<string, number>();
 
@@ -419,16 +421,25 @@ export function createInitialBots(impostorCount = 3): BotPlayer[] {
   });
 }
 
+export interface BotTickResult {
+  reportedBy?: BotPlayer;
+  body?: DeadBody;
+  sabotageLights?: boolean;
+}
+
 export function updateBots(
   bots: BotPlayer[],
   bodies: DeadBody[],
   dt: number,
   playerPos: { x: number; y: number },
-  gameTime: number
-): { reportedBy: BotPlayer; body: DeadBody } | null {
+  gameTime: number,
+  lightsAlreadySabotaged = false
+): BotTickResult | null {
   if (gameTime < lastKillTime) {
     lastKillTime = 0;
     nextKillCooldown = 18 + Math.random() * 6;
+    lastSabotageTime = 0;
+    nextSabotageCooldown = 24 + Math.random() * 8;
     lastVentTimes.clear();
     nextVentCooldowns.clear();
   }
@@ -580,13 +591,29 @@ export function updateBots(
     }
   }
 
-  // Impostor elimination logic (max 5 kills total across 15-player round, never kill human player)
-  if (bodies.length >= 5 || gameTime < 15 || gameTime - lastKillTime < nextKillCooldown) {
-    return null;
+  const aliveImpostors = bots.filter((b) => b.isImpostor && b.alive);
+
+  // AI Impostor Lights Sabotage (triggers every ~26-38s when alive impostors exist)
+  let triggeredSabotage = false;
+  if (
+    !lightsAlreadySabotaged &&
+    aliveImpostors.length > 0 &&
+    gameTime >= 16 &&
+    gameTime - lastSabotageTime >= nextSabotageCooldown
+  ) {
+    lastSabotageTime = gameTime;
+    nextSabotageCooldown = 28 + Math.random() * 12;
+    triggeredSabotage = true;
   }
 
-  const aliveImpostors = bots.filter((b) => b.isImpostor && b.alive);
-  if (aliveImpostors.length === 0) return null;
+  // Impostor elimination logic (max 5 kills total across 15-player round, never kill human player)
+  if (bodies.length >= 5 || gameTime < 15 || gameTime - lastKillTime < nextKillCooldown) {
+    return triggeredSabotage ? { sabotageLights: true } : null;
+  }
+
+  if (aliveImpostors.length === 0) {
+    return triggeredSabotage ? { sabotageLights: true } : null;
+  }
 
   // Shuffle order so all impostors get opportunities to strike
   const candidateImpostors = [...aliveImpostors];
@@ -617,7 +644,9 @@ export function updateBots(
     }
   }
 
-  if (!killer || !victim) return null;
+  if (!killer || !victim) {
+    return triggeredSabotage ? { sabotageLights: true } : null;
+  }
 
   victim.alive = false;
   victim.isMoving = false;
@@ -639,7 +668,7 @@ export function updateBots(
 
   lastKillTime = gameTime;
   nextKillCooldown = 22 + Math.random() * 8;
-  return null;
+  return triggeredSabotage ? { sabotageLights: true } : null;
 }
 
 export function generateMeetingClues(bots: BotPlayer[], bodies: DeadBody[]): string[] {
