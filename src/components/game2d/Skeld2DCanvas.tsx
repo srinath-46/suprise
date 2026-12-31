@@ -727,32 +727,39 @@ export function Skeld2DCanvas({
         ctx.fillText(bot.name, bot.x, bot.y - 44);
       }
 
-      // 9.5 Room-Specific Ambient Colored Light Pools (Additive Lighting)
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-      const roomLights = [
-        { x: 1100, y: 340, r: 240, c: "rgba(186, 230, 253, 0.10)" }, // Cafeteria overhead
-        { x: 415, y: 365, r: 170, c: scanning ? "rgba(57, 231, 95, 0.24)" : "rgba(56, 232, 255, 0.12)" }, // MedBay
-        { x: 245, y: 740, r: 150, c: "rgba(56, 232, 255, 0.14)" }, // Security CRT
-        { x: 680, y: 1030, r: 175, c: "rgba(245, 196, 81, 0.13)" }, // Electrical hazard
-        { x: 1270, y: 750, r: 165, c: "rgba(57, 231, 95, 0.13)" }, // Admin map table
-        { x: 1890, y: 340, r: 180, c: "rgba(96, 165, 250, 0.14)" }, // Navigation starlight
-      ];
-      for (const rl of roomLights) {
-        const g = ctx.createRadialGradient(rl.x, rl.y, 10, rl.x, rl.y, rl.r);
-        g.addColorStop(0, rl.c);
-        g.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(rl.x, rl.y, rl.r, 0, Math.PI * 2);
-        ctx.fill();
+      // 9.5 Room-Specific Ambient Colored Light Pools (turned off during Lights Sabotage!)
+      if (!propsRef.current.lightsSabotaged) {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        const roomLights = [
+          { x: 1100, y: 340, r: 240, c: "rgba(186, 230, 253, 0.10)" }, // Cafeteria overhead
+          { x: 415, y: 365, r: 170, c: scanning ? "rgba(57, 231, 95, 0.24)" : "rgba(56, 232, 255, 0.12)" }, // MedBay
+          { x: 245, y: 740, r: 150, c: "rgba(56, 232, 255, 0.14)" }, // Security CRT
+          { x: 680, y: 1030, r: 175, c: "rgba(245, 196, 81, 0.13)" }, // Electrical hazard
+          { x: 1270, y: 750, r: 165, c: "rgba(57, 231, 95, 0.13)" }, // Admin map table
+          { x: 1890, y: 340, r: 180, c: "rgba(96, 165, 250, 0.14)" }, // Navigation starlight
+        ];
+        for (const rl of roomLights) {
+          const g = ctx.createRadialGradient(rl.x, rl.y, 10, rl.x, rl.y, rl.r);
+          g.addColorStop(0, rl.c);
+          g.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(rl.x, rl.y, rl.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
       }
-      ctx.restore();
 
       // 10. Real-Time Raycasted Wall Shadows + Smooth Radial Vision Falloff
       if (!isCelebrate) {
+        const sab = propsRef.current.lightsSabotaged;
         const visionScale =
-          propsRef.current.lightsSabotaged && !propsRef.current.isImpostorPlayer ? 0.56 : 1.0;
+          sab && !propsRef.current.isImpostorPlayer
+            ? 0.42
+            : sab
+              ? 0.82
+              : 1.0;
         const visionRadius = Math.max(vw, vh) * 0.48 * visionScale;
         const poly = computeVisibilityPolygon(p.x, p.y, visionRadius, wallSegments);
 
@@ -762,14 +769,14 @@ export function Skeld2DCanvas({
           const visGrad = ctx.createRadialGradient(
             p.x,
             p.y,
-            visionRadius * 0.25,
+            visionRadius * 0.22,
             p.x,
             p.y,
             visionRadius * 0.98
           );
-          visGrad.addColorStop(0, "rgba(4, 7, 17, 0)");
-          visGrad.addColorStop(0.65, "rgba(4, 7, 17, 0.18)");
-          visGrad.addColorStop(1, "rgba(4, 7, 17, 0.78)");
+          visGrad.addColorStop(0, sab ? "rgba(2, 4, 14, 0.44)" : "rgba(4, 7, 17, 0)");
+          visGrad.addColorStop(0.65, sab ? "rgba(2, 4, 14, 0.68)" : "rgba(4, 7, 17, 0.18)");
+          visGrad.addColorStop(1, sab ? "rgba(2, 4, 14, 0.94)" : "rgba(4, 7, 17, 0.78)");
           ctx.fillStyle = visGrad;
           ctx.beginPath();
           ctx.moveTo(poly[0].x, poly[0].y);
@@ -787,7 +794,7 @@ export function Skeld2DCanvas({
             ctx.lineTo(poly[i].x, poly[i].y);
           }
           ctx.closePath();
-          ctx.fillStyle = "rgba(4, 7, 17, 0.86)";
+          ctx.fillStyle = sab ? "rgba(2, 3, 10, 0.95)" : "rgba(4, 7, 17, 0.86)";
           ctx.fill("evenodd");
           ctx.restore();
         }
@@ -803,17 +810,16 @@ export function Skeld2DCanvas({
         ctx.fillRect(p.x - vw, p.y - vh, vw * 2, vh * 2);
       }
 
-      // 11. Mini Crewmate Pet & Main Two-Tone Cel-Shaded Crewmate (drawn over shadow mask)
-      const petBob = noMotion ? 0 : Math.abs(Math.sin(now / 180)) * 4;
-      drawAmongUsCrewmate(
+      // 11. Cute Puppy Pet & Main Two-Tone Cel-Shaded Crewmate (drawn over shadow mask)
+      const petBob = noMotion ? 0 : Math.abs(Math.sin(now / 160)) * 3.5;
+      drawPuppyPet(
         ctx,
         petRef.current.x,
         petRef.current.y - petBob,
-        0.54,
         p.facing,
         color,
-        0,
-        null
+        p.isMoving && !noMotion,
+        now
       );
 
       const legOffset = p.isMoving && !noMotion ? Math.sin(p.walkPhase) * 6 : 0;
@@ -893,6 +899,102 @@ export function Skeld2DCanvas({
   }, []);
 
   return <canvas ref={canvasRef} className="fixed inset-0 z-0 block" />;
+}
+
+function drawPuppyPet(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  facing: number,
+  collarColor: string,
+  isMoving: boolean,
+  now: number
+) {
+  const pawSwing = isMoving ? Math.sin(now / 85) * 3.5 : 0;
+  const tailWag = Math.sin(now / 110) * 0.45;
+
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(facing, 1);
+
+  // Soft ground shadow
+  ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+  ctx.beginPath();
+  ctx.ellipse(0, 14, 14, 4.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Wagging Tail
+  ctx.save();
+  ctx.translate(-12, -1);
+  ctx.rotate(tailWag);
+  ctx.fillStyle = "#d89b49";
+  ctx.strokeStyle = "#090d16";
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.ellipse(-4, -4, 5.5, 3, -0.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // Paws (back & front)
+  ctx.fillStyle = "#d89b49";
+  ctx.strokeStyle = "#090d16";
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.roundRect(-9 - pawSwing, 5, 5.5, 8, 2.5);
+  ctx.roundRect(4 + pawSwing, 5, 5.5, 8, 2.5);
+  ctx.fill();
+  ctx.stroke();
+
+  // Plump Puppy Body
+  ctx.fillStyle = "#f6c478";
+  ctx.beginPath();
+  ctx.ellipse(-1, 2, 12.5, 8.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Collar matching player suit
+  ctx.fillStyle = collarColor;
+  ctx.beginPath();
+  ctx.roundRect(3, -5, 7, 5, 2.5);
+  ctx.fill();
+  ctx.stroke();
+
+  // Cute Round Puppy Head
+  ctx.fillStyle = "#f6c478";
+  ctx.beginPath();
+  ctx.arc(8, -8, 10, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Floppy Brown Ear
+  ctx.fillStyle = "#7c471f";
+  ctx.beginPath();
+  ctx.ellipse(3.5, -7.5, 4, 6.8, 0.28, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Cute Snout Patch
+  ctx.fillStyle = "#fde6bd";
+  ctx.beginPath();
+  ctx.ellipse(14.5, -6, 4.5, 3.4, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Shiny Black Nose & Eye
+  ctx.fillStyle = "#090d16";
+  ctx.beginPath();
+  ctx.arc(17.5, -7.2, 2.1, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(11.5, -10.5, 2.1, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(12.2, -11.2, 0.75, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
 }
 
 function drawAmongUsCrewmate(

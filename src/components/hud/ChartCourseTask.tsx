@@ -163,7 +163,7 @@ export function ChartCourseTask({
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="relative h-44 w-full touch-none select-none overflow-hidden rounded-xl border-4 border-[#0e2235] bg-[radial-gradient(circle_at_50%_45%,#0f3557_0%,#071b2e_65%,#040e1a_100%)] shadow-inner sm:h-60"
+          className="relative h-44 w-full touch-none select-none overflow-hidden rounded-xl border-4 border-[#0e2235] bg-[radial-gradient(circle_at_50%_45%,#0f3557_0%,#071b2e_65%,#040e1a_100%)] shadow-inner lg:h-60"
         >
           {/* Subtle Blueprint Grid */}
           <div

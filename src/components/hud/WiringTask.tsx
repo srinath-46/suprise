@@ -121,10 +121,10 @@ export function WiringTask({ isCompleted, onComplete, onClose }: WiringTaskProps
       role="dialog"
       aria-modal="true"
       aria-label="Electrical Fix Wiring Task"
-      className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 p-3 backdrop-blur-[2px]"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 p-2 backdrop-blur-[2px] lg:p-3"
     >
       {/* Brushed-Metal Electrical Panel */}
-      <div className="relative max-h-[94dvh] w-full max-w-md overflow-y-auto rounded-2xl border-4 border-[#2b313c] bg-gradient-to-b from-[#697282] via-[#4b5362] to-[#363d49] p-3 shadow-[0_24px_60px_rgba(0,0,0,0.85)] sm:p-4">
+      <div className="relative max-h-[94dvh] w-full max-w-md overflow-y-auto rounded-2xl border-4 border-[#2b313c] bg-gradient-to-b from-[#697282] via-[#4b5362] to-[#363d49] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.85)] lg:p-4">
         {/* Corner Rivets */}
         <span aria-hidden="true" className="absolute left-2.5 top-2.5 h-2.5 w-2.5 rounded-full border border-slate-900 bg-slate-300/80" />
         <span aria-hidden="true" className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full border border-slate-900 bg-slate-300/80" />
@@ -132,7 +132,7 @@ export function WiringTask({ isCompleted, onComplete, onClose }: WiringTaskProps
         <span aria-hidden="true" className="absolute bottom-2.5 right-2.5 h-2.5 w-2.5 rounded-full border border-slate-900 bg-slate-300/80" />
 
         {/* Header */}
-        <div className="mb-2 flex items-center justify-between border-b-2 border-[#2b313c] px-2 pb-1.5 sm:mb-3 sm:pb-2">
+        <div className="mb-1.5 flex items-center justify-between border-b-2 border-[#2b313c] px-2 pb-1 lg:mb-3 lg:pb-2">
           <h2 className="font-mono text-xs font-bold tracking-widest text-slate-100 drop-shadow">
             ELECTRICAL // FIX WIRING
           </h2>
@@ -140,20 +140,20 @@ export function WiringTask({ isCompleted, onComplete, onClose }: WiringTaskProps
             type="button"
             onClick={onClose}
             aria-label="Close Wiring task"
-            className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-xl border-2 border-slate-500/70 bg-slate-800/80 text-slate-200 transition hover:bg-slate-700 hover:text-white sm:min-h-[44px] sm:min-w-[44px]"
+            className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-xl border-2 border-slate-500/70 bg-slate-800/80 text-slate-200 transition hover:bg-slate-700 hover:text-white lg:min-h-[44px] lg:min-w-[44px]"
           >
-            <X className="h-4 w-4 sm:h-5 sm:w-5" />
+            <X className="h-4 w-4 lg:h-5 lg:w-5" />
           </button>
         </div>
 
-        <p className="mb-2 px-1 font-mono text-[10px] font-semibold text-slate-200 sm:mb-3 sm:text-[11px]">
+        <p className="mb-1.5 px-1 font-mono text-[10px] font-semibold text-slate-200 lg:mb-3 lg:text-[11px]">
           Drag each wire across (or tap left then right) to restore 2027 power.
         </p>
 
         {/* Recessed Electrical Bay */}
         <div
           ref={panelRef}
-          className="relative touch-none select-none overflow-hidden rounded-xl border-4 border-[#1f242e] bg-[#12161f] p-2.5 shadow-inner sm:p-4"
+          className="relative touch-none select-none overflow-hidden rounded-xl border-4 border-[#1f242e] bg-[#12161f] p-2 shadow-inner lg:p-4"
         >
           {/* SVG Wires (Bezier Curves) */}
           <svg
@@ -212,7 +212,7 @@ export function WiringTask({ isCompleted, onComplete, onClose }: WiringTaskProps
 
           <div className="relative z-10 flex justify-between gap-6">
             {/* Left Copper/Brass Terminals */}
-            <div className="flex flex-col gap-1.5 sm:gap-3">
+            <div className="flex flex-col gap-1.5 lg:gap-3">
               {WIRES.map((wire) => {
                 const isDone = connected.includes(wire.id);
                 const isSelected = selectedLeft === wire.id;
@@ -235,7 +235,7 @@ export function WiringTask({ isCompleted, onComplete, onClose }: WiringTaskProps
                         }
                       }}
                       aria-label={`Left ${wire.label} wire`}
-                      className={`flex min-h-[34px] min-w-[46px] cursor-grab items-center justify-center rounded border-2 transition active:cursor-grabbing sm:min-h-[44px] sm:min-w-[52px] ${
+                      className={`flex min-h-[30px] min-w-[44px] cursor-grab items-center justify-center rounded border-2 transition active:cursor-grabbing lg:min-h-[44px] lg:min-w-[52px] ${
                         isSelected
                           ? "scale-105 border-white shadow-[0_0_12px_rgba(255,255,255,0.6)]"
                           : isDone
@@ -252,7 +252,7 @@ export function WiringTask({ isCompleted, onComplete, onClose }: WiringTaskProps
             </div>
 
             {/* Right Copper/Brass Terminals + Indicator Lights */}
-            <div className="flex flex-col gap-1.5 sm:gap-3">
+            <div className="flex flex-col gap-1.5 lg:gap-3">
               {rightOrder.map((id) => {
                 const wire = WIRES.find((w) => w.id === id)!;
                 const isDone = connected.includes(id);
@@ -276,7 +276,7 @@ export function WiringTask({ isCompleted, onComplete, onClose }: WiringTaskProps
                         disabled={isDone}
                         onClick={() => handleRightClick(id)}
                         aria-label={`Right ${wire.label} wire`}
-                        className={`flex min-h-[34px] min-w-[46px] items-center justify-center rounded border-2 transition sm:min-h-[44px] sm:min-w-[52px] ${
+                        className={`flex min-h-[30px] min-w-[44px] items-center justify-center rounded border-2 transition lg:min-h-[44px] lg:min-w-[52px] ${
                           isDone
                             ? "border-[#39e75f] opacity-90"
                             : "border-black/60 hover:border-white"
