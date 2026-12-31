@@ -227,7 +227,30 @@ export function VictoryFinale({ onExploreScene, onReplay }: VictoryFinaleProps) 
         >
           <div className="mb-4 text-center">
             <CrewmateDuo />
-            <div className="mt-2 inline-block rounded-full border border-[#f5c451]/50 bg-[#f5c451]/15 px-4 py-1 font-mono text-[11px] font-bold tracking-widest text-[#f5c451]">
+            {/* Featured Memory Polaroid Strip */}
+            <div className="mt-3 flex items-center justify-center gap-2">
+              {[
+                "/memories/IMG_20261231_213413.jpg",
+                "/memories/IMG_20261123_113911.jpg",
+                "/memories/IMG_20261231_213212.jpg",
+                "/memories/IMG_20261121_220837.jpg",
+              ].map((src, i) => (
+                <div
+                  key={src}
+                  className={`h-14 w-12 overflow-hidden rounded-lg border-2 border-white/80 bg-slate-900 shadow-lg sm:h-16 sm:w-14 ${
+                    i % 2 === 0 ? "-rotate-3" : "rotate-3"
+                  }`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={src}
+                    alt={`Memory ${i + 1}`}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 inline-block rounded-full border border-[#f5c451]/50 bg-[#f5c451]/15 px-4 py-1 font-mono text-[11px] font-bold tracking-widest text-[#f5c451]">
               HAPPY NEW YEAR 2027 • FOR {crewmateName.toUpperCase()}
             </div>
             <h1 className="mt-2.5 font-display text-2xl font-black tracking-tight text-white sm:text-3xl">

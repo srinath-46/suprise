@@ -87,7 +87,7 @@ export function MemoriesTask({ isCompleted, onComplete, onClose }: MemoriesTaskP
             </div>
 
             <div
-              className="mb-2.5 flex h-36 items-center justify-center rounded border-2 bg-slate-950/80 p-3 text-center"
+              className="mb-2.5 flex h-44 items-center justify-center overflow-hidden rounded border-2 bg-slate-950/90 p-1.5 text-center sm:h-52"
               style={{ borderColor: `${current.accentColor}66` }}
             >
               {current.imageUrl ? (
@@ -95,7 +95,7 @@ export function MemoriesTask({ isCompleted, onComplete, onClose }: MemoriesTaskP
                 <img
                   src={current.imageUrl}
                   alt={current.title}
-                  className="h-full w-full rounded object-cover"
+                  className="h-full w-full rounded object-contain"
                 />
               ) : (
                 <div className="flex flex-col items-center gap-2">
@@ -114,8 +114,8 @@ export function MemoriesTask({ isCompleted, onComplete, onClose }: MemoriesTaskP
             <p className="text-sm leading-relaxed text-slate-200">{current.caption}</p>
           </div>
 
-          {/* 2x2 Camera Grid Preview */}
-          <div className="grid grid-cols-2 gap-2">
+          {/* Camera Grid Preview */}
+          <div className="grid max-h-28 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-4">
             {memories.map((mem, idx) => {
               const isSeen = visited.includes(idx);
               const isActive = activeIdx === idx;
