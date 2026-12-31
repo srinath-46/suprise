@@ -170,7 +170,7 @@ export function RoleReveal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-[#000000] px-4 py-10 text-white select-none"
+      className="fixed inset-0 z-50 flex h-[100dvh] flex-col items-center justify-between overflow-hidden bg-[#000000] px-4 py-3 text-white select-none sm:py-10"
       role="dialog"
       aria-modal="true"
       aria-labelledby="role-reveal-title"

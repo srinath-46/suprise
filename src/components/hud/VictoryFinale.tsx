@@ -155,6 +155,12 @@ export function VictoryFinale({ onExploreScene, onReplay }: VictoryFinaleProps) 
         className="pointer-events-none fixed inset-0 h-full w-full"
         aria-hidden="true"
       />
+      <style>{`
+        @keyframes photoWave {
+          0%, 100% { transform: translateY(0px) rotate(-2deg); }
+          50% { transform: translateY(-7px) rotate(2deg); }
+        }
+      `}</style>
 
       {stage === "victory" && (
         <div className="relative z-10 flex flex-col items-center text-center animate-in fade-in zoom-in-95 duration-500">
@@ -190,19 +196,19 @@ export function VictoryFinale({ onExploreScene, onReplay }: VictoryFinaleProps) 
       {stage === "envelope" && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="relative z-10 flex w-full max-w-md flex-col items-center rounded-3xl border-[4px] border-[#f5c451]/70 bg-gradient-to-b from-[#0f172a]/95 to-[#060b18]/95 p-7 text-center shadow-[0_0_70px_rgba(245,196,81,0.28)]"
+          className="relative z-10 flex max-h-[94dvh] w-full max-w-md flex-col items-center overflow-y-auto rounded-3xl border-[4px] border-[#f5c451]/70 bg-gradient-to-b from-[#0f172a]/95 to-[#060b18]/95 p-4 text-center shadow-[0_0_70px_rgba(245,196,81,0.28)] sm:p-7"
         >
-          <Sparkles className="h-10 w-10 animate-bounce text-[#f5c451]" aria-hidden="true" />
-          <p className="mt-3 font-mono text-xs font-bold tracking-[0.22em] text-pink-300 uppercase">
+          <Sparkles className="h-7 w-7 animate-bounce text-[#f5c451] sm:h-10 sm:w-10" aria-hidden="true" />
+          <p className="mt-2 font-mono text-[10px] font-bold tracking-[0.22em] text-pink-300 uppercase sm:mt-3 sm:text-xs">
             FINAL TRANSMISSION • FOR {crewmateName.toUpperCase()}
           </p>
-          <h2 className="mt-2 font-display text-2xl font-black text-white sm:text-3xl">
+          <h2 className="mt-1 font-display text-xl font-black text-white sm:mt-2 sm:text-3xl">
             Happy New Year 2027!
           </h2>
-          <p className="mt-2 text-sm text-slate-300">
+          <p className="mt-1 text-xs text-slate-300 sm:mt-2 sm:text-sm">
             Mission accomplished. Tap below to open your 2027 letter.
           </p>
-          <div className="mt-5">
+          <div className="mt-3 sm:mt-5">
             <CrewmateDuo />
           </div>
           <button
@@ -212,9 +218,9 @@ export function VictoryFinale({ onExploreScene, onReplay }: VictoryFinaleProps) 
               spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.35);
               setStage("letter");
             }}
-            className="mt-6 inline-flex min-h-[52px] items-center gap-2 rounded-2xl border-[3px] border-[#0b0e14] bg-gradient-to-r from-[#f5c451] to-[#f472b6] px-8 py-3 font-display text-base font-black tracking-wide text-[#0b0e14] shadow-[0_5px_0_#9d174d] transition hover:brightness-110 active:translate-y-0.5"
+            className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-2xl border-[3px] border-[#0b0e14] bg-gradient-to-r from-[#f5c451] to-[#f472b6] px-6 py-2 font-display text-sm font-black tracking-wide text-[#0b0e14] shadow-[0_5px_0_#9d174d] transition hover:brightness-110 active:translate-y-0.5 sm:mt-6 sm:min-h-[52px] sm:px-8 sm:py-3 sm:text-base"
           >
-            <Heart className="h-5 w-5 fill-current" aria-hidden="true" />
+            <Heart className="h-4 w-4 fill-current sm:h-5 sm:w-5" aria-hidden="true" />
             OPEN 2027 LETTER
           </button>
         </div>
@@ -223,56 +229,61 @@ export function VictoryFinale({ onExploreScene, onReplay }: VictoryFinaleProps) 
       {stage === "letter" && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="relative z-10 my-auto max-h-[94dvh] w-full max-w-xl overflow-y-auto rounded-3xl border-[3px] border-[#38e8ff]/70 bg-[#0b1324]/92 p-4 shadow-[0_0_80px_rgba(56,232,255,0.28)] sm:p-7"
+          className="relative z-10 my-auto max-h-[94dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border-[3px] border-[#38e8ff]/70 bg-[#0b1324]/92 p-3.5 shadow-[0_0_80px_rgba(56,232,255,0.28)] sm:p-6"
         >
-          <div className="mb-3 text-center sm:mb-4">
-            <CrewmateDuo />
-            {/* All 7 Memory Polaroid Strip */}
-            <div className="mt-2.5 flex items-center justify-start gap-2 overflow-x-auto pb-1 sm:justify-center">
+          <div className="mb-2.5 text-center sm:mb-4">
+            <div className="hidden sm:block">
+              <CrewmateDuo />
+            </div>
+            {/* All 7 Memory Polaroid Wave Strip */}
+            <div className="mt-2 flex items-center justify-start gap-2.5 overflow-x-auto px-2 py-2 sm:justify-center">
               {MISSION_CONFIG.memories
                 .filter((m) => m.imageUrl)
                 .map((mem, i) => (
                   <div
                     key={mem.id}
-                    className={`h-14 w-12 shrink-0 overflow-hidden rounded-lg border-2 border-white/80 bg-slate-900 shadow-lg sm:h-16 sm:w-14 ${
-                      i % 2 === 0 ? "-rotate-2" : "rotate-2"
-                    }`}
+                    className="h-16 w-14 shrink-0 overflow-hidden rounded-lg border-2 border-white/85 bg-slate-900 shadow-lg sm:h-20 sm:w-16"
+                    style={{
+                      animation: `photoWave 2.8s ease-in-out ${i * 220}ms infinite`,
+                    }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={mem.imageUrl}
                       alt={mem.title}
+                      loading="eager"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   </div>
                 ))}
             </div>
-            <div className="mt-3 inline-block rounded-full border border-[#f5c451]/50 bg-[#f5c451]/15 px-4 py-1 font-mono text-[11px] font-bold tracking-widest text-[#f5c451]">
+            <div className="mt-1.5 inline-block rounded-full border border-[#f5c451]/50 bg-[#f5c451]/15 px-3 py-0.5 font-mono text-[10px] font-bold tracking-widest text-[#f5c451] sm:mt-2 sm:px-4 sm:py-1 sm:text-[11px]">
               HAPPY NEW YEAR 2027 • FOR {crewmateName.toUpperCase()}
             </div>
-            <h1 className="mt-2.5 font-display text-2xl font-black tracking-tight text-white sm:text-3xl">
+            <h1 className="mt-1.5 font-display text-lg font-black tracking-tight text-white sm:mt-2 sm:text-3xl">
               {newYearLetter.headline}
             </h1>
           </div>
 
-          <div className="space-y-3 rounded-2xl border-2 border-cyan-500/30 bg-[#070d1b]/90 p-5 text-sm leading-relaxed text-slate-200 sm:text-base">
+          <div className="space-y-2 rounded-2xl border-2 border-cyan-500/30 bg-[#070d1b]/90 p-3 text-xs leading-relaxed text-slate-200 sm:space-y-3 sm:p-5 sm:text-base">
             {newYearLetter.paragraphs.map((para, idx) => (
               <p key={idx}>{para}</p>
             ))}
-            <p className="pt-2 text-right font-display font-bold text-[#f472b6]">
+            <p className="pt-1 text-right font-display text-xs font-bold text-[#f472b6] sm:pt-2 sm:text-base">
               {newYearLetter.signOff}
             </p>
           </div>
 
-          <p className="mt-3 text-center font-mono text-[11px] text-slate-400">
+          <p className="mt-2 text-center font-mono text-[10px] text-slate-400 sm:mt-3 sm:text-[11px]">
             Tip: Tap anywhere around the card for fireworks ✨
           </p>
 
-          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-2.5 flex flex-row gap-2.5 sm:mt-4 sm:gap-3">
             <button
               type="button"
               onClick={onExploreScene}
-              className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#38e8ff] bg-[#38e8ff]/20 px-4 font-mono text-sm font-bold text-[#38e8ff] transition hover:bg-[#38e8ff]/30"
+              className="flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#38e8ff] bg-[#38e8ff]/20 px-3 font-mono text-xs font-bold text-[#38e8ff] transition hover:bg-[#38e8ff]/30 sm:min-h-[48px] sm:px-4 sm:text-sm"
             >
               <Eye className="h-4 w-4" aria-hidden="true" />
               VIEW SHIP
@@ -280,7 +291,7 @@ export function VictoryFinale({ onExploreScene, onReplay }: VictoryFinaleProps) 
             <button
               type="button"
               onClick={onReplay}
-              className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border-2 border-slate-500 bg-slate-800/85 px-5 font-mono text-sm font-bold text-slate-100 transition hover:bg-slate-700"
+              className="flex min-h-[42px] items-center justify-center gap-2 rounded-xl border-2 border-slate-500 bg-slate-800/85 px-4 font-mono text-xs font-bold text-slate-100 transition hover:bg-slate-700 sm:min-h-[48px] sm:px-5 sm:text-sm"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               PLAY AGAIN
