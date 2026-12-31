@@ -144,6 +144,7 @@ export function MeetingModal({
   onVoteResult,
 }: MeetingModalProps) {
   const [selectedBotId, setSelectedBotId] = useState<string | null>(null);
+  const [playerHasVoted, setPlayerHasVoted] = useState(false);
   const [phase, setPhase] = useState<"voting" | "reveal" | "ejection">("voting");
   const [timeLeft, setTimeLeft] = useState<number>(MEETING_DURATION_SECONDS);
   const [chatOpen, setChatOpen] = useState<boolean>(false);
@@ -160,6 +161,7 @@ export function MeetingModal({
 
   const revealTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hasCastVoteRef = useRef(false);
+  const playerTargetRef = useRef<string | null>(null);
   const hasInitializedChatRef = useRef(false);
   const chatEndRef = useRef<HTMLDivElement | null>(null);
   const pendingQueueRef = useRef<MeetingClue[]>([]);
@@ -216,26 +218,28 @@ export function MeetingModal({
     };
   }, [clues, bots, reason, reporterName, reporterColor, playerColor, phase, pumpQueue]);
 
-  // Live "I VOTED" trickle from bots while player is deciding
+  // Live "I VOTED" trickle from bots while deciding, then staggered wrap-up after player votes
   useEffect(() => {
     if (phase !== "voting") return;
     const aliveIds = bots.filter((b) => b.alive).map((b) => b.id);
     if (aliveIds.length === 0) return;
 
+    const intervalMs = playerHasVoted ? 280 : 2800;
     const timer = setInterval(() => {
       setVotedIds((prev) => {
         const remaining = aliveIds.filter((id) => !prev.has(id));
-        if (remaining.length <= 2) return prev;
+        if (!playerHasVoted && remaining.length <= 2) return prev;
+        if (remaining.length === 0) return prev;
         const pick = remaining[Math.floor(Math.random() * remaining.length)];
         const next = new Set(prev);
         next.add(pick);
         sfx.playVoteClick();
         return next;
       });
-    }, 3200);
+    }, intervalMs);
 
     return () => clearInterval(timer);
-  }, [phase, bots]);
+  }, [phase, bots, playerHasVoted]);
 
   const aliveImpostorsCount = bots.filter((b) => b.alive && b.isImpostor).length;
   const remainingAfterEject = ejectedTarget?.isImpostor
@@ -458,15 +462,35 @@ export function MeetingModal({
   }, [phase, fullEjectionMessage]);
 
   const handleConfirmVote = (bot: MeetingBot) => {
-    if (phase !== "voting" || !bot.alive) return;
-    sfx.playKeyBeep(720, 0.06);
-    castVotesAndReveal(bot.id);
+    if (phase !== "voting" || playerHasVoted || !bot.alive) return;
+    sfx.playVoteClick();
+    playerTargetRef.current = bot.id;
+    setSelectedBotId(null);
+    setPlayerHasVoted(true);
+    setVotedIds((prev) => new Set(prev).add(PLAYER_VOTER_ID));
   };
 
   const handleSkipVote = () => {
-    if (phase !== "voting") return;
-    castVotesAndReveal(null);
+    if (phase !== "voting" || playerHasVoted) return;
+    sfx.playVoteClick();
+    playerTargetRef.current = null;
+    setSelectedBotId(null);
+    setPlayerHasVoted(true);
+    setVotedIds((prev) => new Set(prev).add(PLAYER_VOTER_ID));
   };
+
+  // Once player AND every alive bot has locked their individual vote, reveal all ballots
+  useEffect(() => {
+    if (phase !== "voting" || !playerHasVoted) return;
+    const aliveIds = bots.filter((b) => b.alive).map((b) => b.id);
+    const allBotsVoted = aliveIds.every((id) => votedIds.has(id));
+    if (!allBotsVoted) return;
+
+    const t = setTimeout(() => {
+      castVotesAndReveal(playerTargetRef.current);
+    }, 450);
+    return () => clearTimeout(t);
+  }, [phase, playerHasVoted, bots, votedIds, castVotesAndReveal]);
 
   const handleContinue = () => {
     sfx.playKeyBeep(760, 0.06);
@@ -762,7 +786,7 @@ export function MeetingModal({
                   <div className="flex items-center justify-between gap-2">
                     <button
                       type="button"
-                      disabled={isDead || phase !== "voting"}
+                      disabled={isDead || phase !== "voting" || playerHasVoted}
                       onClick={() => {
                         sfx.playKeyBeep(660, 0.05);
                         setSelectedBotId(isSelected ? null : bot.id);
@@ -864,12 +888,12 @@ export function MeetingModal({
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
-                disabled={phase !== "voting"}
+                disabled={phase !== "voting" || playerHasVoted}
                 onClick={handleSkipVote}
                 className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border-[3px] border-[#0b0e14] bg-[#e2e8f0] px-4 py-1.5 font-display text-sm font-black tracking-wide text-[#0b0e14] shadow-[0_3px_0_#334155] transition hover:bg-white active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <SkipForward className="h-4 w-4" aria-hidden="true" />
-                Skip Vote
+                {playerHasVoted ? "Vote Locked" : "Skip Vote"}
               </button>
 
               {phase === "reveal" && skippedVoters.length > 0 && (
