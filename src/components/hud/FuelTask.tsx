@@ -113,7 +113,7 @@ export function FuelTask({ isCompleted, onComplete, onClose }: FuelTaskProps) {
         <span aria-hidden="true" className="absolute bottom-2.5 right-2.5 h-2.5 w-2.5 rounded-full border border-slate-900 bg-slate-300/80" />
 
         {/* Header */}
-        <div className="mb-3 flex items-center justify-between border-b-2 border-[#231f1f] px-2 pb-2">
+        <div className="mb-2 flex items-center justify-between border-b-2 border-[#231f1f] px-2 pb-1.5 sm:mb-3 sm:pb-2">
           <h2 className="font-mono text-xs font-bold tracking-widest text-red-200 drop-shadow">
             STORAGE // FUEL ENGINES
           </h2>
@@ -121,29 +121,29 @@ export function FuelTask({ isCompleted, onComplete, onClose }: FuelTaskProps) {
             type="button"
             onClick={onClose}
             aria-label="Close Fuel Engines task"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border-2 border-slate-500/70 bg-slate-800/80 text-slate-200 transition hover:bg-slate-700 hover:text-white"
+            className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-xl border-2 border-slate-500/70 bg-slate-800/80 text-slate-200 transition hover:bg-slate-700 hover:text-white sm:min-h-[44px] sm:min-w-[44px]"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
         </div>
 
         {/* Fueling Bay */}
-        <div className="flex flex-col items-center gap-5 rounded-xl border-4 border-[#1b1818] bg-[#161416] p-5 shadow-inner sm:flex-row sm:justify-around">
+        <div className="flex flex-row items-center justify-around gap-3 rounded-xl border-4 border-[#1b1818] bg-[#161416] p-3 shadow-inner sm:gap-5 sm:p-5">
           {/* Red Fuel Canister */}
           <div className="flex flex-col items-center">
             {/* Canister Handle & Nozzle */}
-            <div className="flex w-28 items-end justify-between px-2">
-              <div className="h-3 w-8 rounded-t-md border-2 border-b-0 border-red-900 bg-red-600" />
-              <div className="h-4 w-5 -rotate-12 rounded-t-sm border-2 border-b-0 border-slate-800 bg-amber-400" />
+            <div className="flex w-24 items-end justify-between px-2 sm:w-28">
+              <div className="h-2.5 w-7 rounded-t-md border-2 border-b-0 border-red-900 bg-red-600 sm:h-3 sm:w-8" />
+              <div className="h-3 w-4 -rotate-12 rounded-t-sm border-2 border-b-0 border-slate-800 bg-amber-400 sm:h-4 sm:w-5" />
             </div>
 
             {/* Canister Body */}
-            <div className="relative h-44 w-32 overflow-hidden rounded-2xl border-4 border-red-950 bg-gradient-to-b from-red-700 via-red-600 to-red-800 p-2.5 shadow-[inset_0_2px_10px_rgba(255,255,255,0.25),0_10px_25px_rgba(0,0,0,0.6)]">
+            <div className="relative h-32 w-24 overflow-hidden rounded-2xl border-4 border-red-950 bg-gradient-to-b from-red-700 via-red-600 to-red-800 p-2 shadow-[inset_0_2px_10px_rgba(255,255,255,0.25),0_10px_25px_rgba(0,0,0,0.6)] sm:h-44 sm:w-32 sm:p-2.5">
               {/* Embossed X ribs */}
-              <div className="pointer-events-none absolute inset-x-3 top-3 h-1 rounded-full bg-red-900/50" />
+              <div className="pointer-events-none absolute inset-x-3 top-2.5 h-1 rounded-full bg-red-900/50" />
 
               {/* Sight-Glass Fuel Gauge */}
-              <div className="relative mx-auto mt-3 flex h-32 w-14 flex-col justify-end overflow-hidden rounded-lg border-2 border-slate-900 bg-[#0d1117] shadow-inner">
+              <div className="relative mx-auto mt-2 flex h-24 w-12 flex-col justify-end overflow-hidden rounded-lg border-2 border-slate-900 bg-[#0d1117] shadow-inner sm:mt-3 sm:h-32 sm:w-14">
                 {/* Liquid Fill */}
                 <div
                   style={{ height: `${fuelLevel}%` }}

@@ -85,9 +85,9 @@ export function CardSwipeTask({ isCompleted, onComplete, onClose }: CardSwipeTas
       aria-label="Admin Swipe Card Task"
       className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 p-3 backdrop-blur-[2px]"
     >
-      <div className="relative max-h-[94dvh] w-full max-w-md overflow-y-auto rounded-2xl border-4 border-[#272d38] bg-[#1a202c] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+      <div className="relative max-h-[94dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border-4 border-[#272d38] bg-[#1a202c] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
         {/* Top Close Bar */}
-        <div className="flex items-center justify-between border-b-2 border-[#2d3544] bg-[#232a36] px-4 py-2">
+        <div className="flex items-center justify-between border-b-2 border-[#2d3544] bg-[#232a36] px-3 py-1.5 sm:px-4 sm:py-2">
           <span className="font-mono text-xs font-bold tracking-widest text-slate-300">
             ADMIN // SWIPE CARD
           </span>
@@ -95,14 +95,16 @@ export function CardSwipeTask({ isCompleted, onComplete, onClose }: CardSwipeTas
             type="button"
             onClick={onClose}
             aria-label="Close Admin Card Swipe"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border-2 border-slate-500/60 bg-slate-700/70 text-slate-200 transition hover:bg-slate-600 hover:text-white"
+            className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-xl border-2 border-slate-500/60 bg-slate-700/70 text-slate-200 transition hover:bg-slate-600 hover:text-white sm:min-h-[44px] sm:min-w-[44px]"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
         </div>
 
-        {/* Metallic Card-Reader Top Housing */}
-        <div className="relative border-b-4 border-[#1f242d] bg-gradient-to-b from-[#7b8494] via-[#5c6575] to-[#434b59] p-4 shadow-inner">
+        {/* Side-by-side Reader & Wallet on mobile landscape */}
+        <div className="grid grid-cols-1 sm:grid-cols-2">
+          {/* Metallic Card-Reader Housing */}
+          <div className="relative border-b-4 border-[#1f242d] bg-gradient-to-b from-[#7b8494] via-[#5c6575] to-[#434b59] p-3 shadow-inner sm:border-b-0 sm:border-r-4 sm:p-4">
           {/* Corner Rivets */}
           <span aria-hidden="true" className="absolute left-2.5 top-2.5 h-2.5 w-2.5 rounded-full border border-slate-800 bg-slate-300/80 shadow-inner" />
           <span aria-hidden="true" className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full border border-slate-800 bg-slate-300/80 shadow-inner" />
@@ -158,7 +160,7 @@ export function CardSwipeTask({ isCompleted, onComplete, onClose }: CardSwipeTas
           {/* Card Reader Swipe Slot */}
           <div
             ref={trackRef}
-            className="relative mt-4 h-28 touch-none select-none overflow-hidden rounded-xl border-2 border-[#2a303b] bg-[#2a313d] p-2 shadow-inner"
+            className="relative mt-2.5 h-24 touch-none select-none overflow-hidden rounded-xl border-2 border-[#2a303b] bg-[#2a313d] p-2 shadow-inner sm:mt-3"
           >
             {/* Dark physical slot groove */}
             <div className="absolute inset-x-3 top-1/2 h-3 -translate-y-1/2 rounded-full border border-black/70 bg-[#0b0f16] shadow-inner" />
@@ -203,9 +205,9 @@ export function CardSwipeTask({ isCompleted, onComplete, onClose }: CardSwipeTas
           </div>
         </div>
 
-        {/* Bottom Dark-Brown Leather Wallet */}
-        <div className="bg-[#141821] p-4">
-          <div className="relative rounded-2xl border-4 border-[#2b180c] bg-gradient-to-b from-[#5c361d] via-[#4a2b16] to-[#382010] p-3 shadow-[inset_0_2px_8px_rgba(255,255,255,0.12)]">
+        {/* Dark-Brown Leather Wallet */}
+        <div className="flex items-center bg-[#141821] p-3 sm:p-4">
+          <div className="relative w-full rounded-2xl border-4 border-[#2b180c] bg-gradient-to-b from-[#5c361d] via-[#4a2b16] to-[#382010] p-2.5 shadow-[inset_0_2px_8px_rgba(255,255,255,0.12)] sm:p-3">
             {/* Stitched leather trim */}
             <div className="rounded-xl border-2 border-dashed border-[#8a5836]/70 p-3">
               <div className="mb-2 flex items-center justify-between font-mono text-[10px] font-bold tracking-wider text-[#d9b08c]">
@@ -245,6 +247,7 @@ export function CardSwipeTask({ isCompleted, onComplete, onClose }: CardSwipeTas
               )}
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>

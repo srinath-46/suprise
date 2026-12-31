@@ -82,10 +82,10 @@ export function MedBayTask({
         </div>
 
         {/* Recessed CRT Screen */}
-        <div className="scanlines relative overflow-hidden rounded-xl border-4 border-[#182117] bg-[#06130a] p-4 shadow-[inset_0_0_28px_rgba(0,0,0,0.9)]">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[140px_1fr]">
+        <div className="scanlines relative overflow-hidden rounded-xl border-4 border-[#182117] bg-[#06130a] p-2.5 shadow-[inset_0_0_28px_rgba(0,0,0,0.9)] sm:p-4">
+          <div className="grid grid-cols-[112px_1fr] gap-2.5 sm:grid-cols-[140px_1fr] sm:gap-4">
             {/* Left: Animated 2D Crewmate Silhouette + Horizontal Laser */}
-            <div className="relative flex h-44 flex-col items-center justify-center overflow-hidden rounded-lg border border-[#39e75f]/30 bg-[#040d07] p-2">
+            <div className="relative flex h-36 flex-col items-center justify-center overflow-hidden rounded-lg border border-[#39e75f]/30 bg-[#040d07] p-2 sm:h-44">
               <div className="absolute left-2 top-1.5 font-mono text-[9px] font-bold text-[#39e75f]/70">
                 BIO-SCAN
               </div>

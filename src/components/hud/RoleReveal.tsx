@@ -269,9 +269,9 @@ export function RoleReveal({
       ) : (
         <>
           {/* STAGE 2: Your role is [Scientist / Engineer / Tracker / Crewmate / Impostor] */}
-          <div className="relative z-10 flex flex-col items-center pt-6 text-center">
+          <div className="relative z-10 flex flex-col items-center pt-1 text-center sm:pt-4">
             <p
-              className={`font-mono text-xl font-bold sm:text-3xl ${
+              className={`font-mono text-base font-bold sm:text-3xl ${
                 isImpostor ? "text-[#ef4444]" : "text-[#67f5ff]"
               }`}
             >
@@ -279,7 +279,7 @@ export function RoleReveal({
             </p>
             <h1
               id="role-reveal-title"
-              className={`mt-1 font-display text-5xl font-black tracking-wide au-text-outline sm:text-7xl ${
+              className={`mt-0.5 font-display text-4xl font-black tracking-wide au-text-outline sm:mt-1 sm:text-7xl ${
                 isImpostor ? "text-[#ef4444]" : "text-[#67f5ff]"
               }`}
             >
@@ -289,7 +289,7 @@ export function RoleReveal({
 
           <div className="relative z-10 flex flex-col items-center justify-center">
             <div
-              className="pointer-events-none absolute h-48 w-48 rounded-full blur-2xl"
+              className="pointer-events-none absolute h-36 w-36 rounded-full blur-2xl sm:h-48 sm:w-48"
               style={{
                 background: isImpostor
                   ? "radial-gradient(circle, rgba(239,68,68,0.4) 0%, rgba(0,0,0,0) 70%)"
@@ -297,14 +297,14 @@ export function RoleReveal({
               }}
               aria-hidden="true"
             />
-            <div className="relative scale-125 sm:scale-150">
-              <CrewmateSilhouette color={playerColor} size={96} isPlayer />
+            <div className="relative scale-100 sm:scale-135">
+              <CrewmateSilhouette color={playerColor} size={74} isPlayer />
             </div>
           </div>
 
-          <div className="relative z-10 flex flex-col items-center gap-4 pb-4 text-center">
+          <div className="relative z-10 flex flex-col items-center gap-2 pb-1 text-center sm:gap-4 sm:pb-4">
             <p
-              className={`font-mono text-base font-bold sm:text-2xl ${
+              className={`max-w-md font-mono text-xs font-bold sm:text-2xl ${
                 isImpostor ? "text-[#fca5a5]" : "text-[#67f5ff]"
               }`}
             >
@@ -313,7 +313,7 @@ export function RoleReveal({
             <button
               type="button"
               onClick={handleStart}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-[3px] border-[#0b0e14] bg-[#38e8ff] px-7 py-2.5 font-display text-base font-black tracking-wider text-[#06131f] shadow-[0_5px_0_#0b5e73] transition hover:bg-[#62efff] active:translate-y-0.5"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border-[3px] border-[#0b0e14] bg-[#38e8ff] px-6 py-2 font-display text-sm font-black tracking-wider text-[#06131f] shadow-[0_5px_0_#0b5e73] transition hover:bg-[#62efff] active:translate-y-0.5 sm:min-h-[48px] sm:px-7 sm:py-2.5 sm:text-base"
             >
               <Play className="h-4 w-4 fill-current" aria-hidden="true" />
               ENTER THE SKELD

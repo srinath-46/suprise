@@ -32,19 +32,19 @@ export function SkeldMapModal({
   const pyPct = playerPos ? Math.max(6, Math.min(94, (playerPos.y / MAP_HEIGHT) * 100)) : 30;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#040711]/85 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-2xl rounded-2xl border-[5px] border-[#0b0e14] bg-[#163759] p-4 shadow-2xl">
-        <div className="mb-3 flex items-center justify-between px-1">
-          <h2 className="text-lg font-extrabold tracking-wider text-white au-text-outline-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#040711]/85 p-2 backdrop-blur-sm sm:p-4">
+      <div className="max-h-[94dvh] w-[min(92vw,calc(68dvh*1.6))] max-w-2xl rounded-2xl border-[4px] border-[#0b0e14] bg-[#163759] p-2.5 shadow-2xl sm:border-[5px] sm:p-4">
+        <div className="mb-1.5 flex items-center justify-between px-1 sm:mb-3">
+          <h2 className="text-sm font-extrabold tracking-wider text-white au-text-outline-sm sm:text-lg">
             THE SKELD — SHIP MAP
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close Skeld Map"
-            className="flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#0b0e14] bg-[#8b9bb4] text-[#0b0e14] hover:bg-white"
+            className="flex h-8 w-8 items-center justify-center rounded-full border-[3px] border-[#0b0e14] bg-[#8b9bb4] text-[#0b0e14] hover:bg-white sm:h-10 sm:w-10"
           >
-            <X className="h-5 w-5 stroke-[2.8]" />
+            <X className="h-4 w-4 stroke-[2.8] sm:h-5 sm:w-5" />
           </button>
         </div>
 

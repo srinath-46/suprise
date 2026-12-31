@@ -137,7 +137,7 @@ export function ChartCourseTask({
         <span aria-hidden="true" className="absolute bottom-2.5 right-2.5 h-2.5 w-2.5 rounded-full border border-slate-900 bg-slate-300/80" />
 
         {/* Header */}
-        <div className="mb-3 flex items-center justify-between border-b-2 border-[#16202c] px-2 pb-2">
+        <div className="mb-2 flex items-center justify-between border-b-2 border-[#16202c] px-2 pb-1.5 sm:mb-3 sm:pb-2">
           <h2 className="font-mono text-xs font-bold tracking-widest text-cyan-200 drop-shadow">
             NAVIGATION // CHART COURSE
           </h2>
@@ -145,14 +145,14 @@ export function ChartCourseTask({
             type="button"
             onClick={onClose}
             aria-label="Close Navigation task"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border-2 border-slate-500/70 bg-slate-800/80 text-slate-200 transition hover:bg-slate-700 hover:text-white"
+            className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-xl border-2 border-slate-500/70 bg-slate-800/80 text-slate-200 transition hover:bg-slate-700 hover:text-white sm:min-h-[44px] sm:min-w-[44px]"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
         </div>
 
         {/* Status Readout */}
-        <div className="mb-3 rounded-lg border-2 border-[#0b2538] bg-[#061523] px-3 py-1.5 text-center font-mono text-[11px] font-bold tracking-wider text-cyan-300">
+        <div className="mb-2 rounded-lg border-2 border-[#0b2538] bg-[#061523] px-3 py-1 text-center font-mono text-[10px] font-bold tracking-wider text-cyan-300 sm:mb-3 sm:py-1.5 sm:text-[11px]">
           {status}
         </div>
 
@@ -163,7 +163,7 @@ export function ChartCourseTask({
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="relative h-64 w-full touch-none select-none overflow-hidden rounded-xl border-4 border-[#0e2235] bg-[radial-gradient(circle_at_50%_45%,#0f3557_0%,#071b2e_65%,#040e1a_100%)] shadow-inner"
+          className="relative h-44 w-full touch-none select-none overflow-hidden rounded-xl border-4 border-[#0e2235] bg-[radial-gradient(circle_at_50%_45%,#0f3557_0%,#071b2e_65%,#040e1a_100%)] shadow-inner sm:h-60"
         >
           {/* Subtle Blueprint Grid */}
           <div

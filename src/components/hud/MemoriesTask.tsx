@@ -40,7 +40,7 @@ export function MemoriesTask({ isCompleted, onComplete, onClose }: MemoriesTaskP
       className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 p-3 backdrop-blur-[2px]"
     >
       {/* Grey CRT Security Monitor Frame */}
-      <div className="relative max-h-[94dvh] w-full max-w-xl overflow-y-auto rounded-2xl border-4 border-[#3a4250] bg-gradient-to-b from-[#6e7787] via-[#555e6d] to-[#3f4754] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.85)] sm:p-3.5">
+      <div className="relative max-h-[94dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border-4 border-[#3a4250] bg-gradient-to-b from-[#6e7787] via-[#555e6d] to-[#3f4754] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.85)] sm:p-3.5">
         {/* Top Bezel Header */}
         <div className="mb-3 flex items-center justify-between border-b-2 border-[#2f3642] pb-2">
           <div className="flex items-center gap-2.5">
@@ -63,7 +63,7 @@ export function MemoriesTask({ isCompleted, onComplete, onClose }: MemoriesTaskP
         </div>
 
         {/* Recessed CRT Screen */}
-        <div className="scanlines rounded-xl border-4 border-[#1b2029] bg-[#050a12] p-3.5 shadow-[inset_0_0_28px_rgba(0,0,0,0.9)]">
+        <div className="scanlines grid grid-cols-1 gap-2.5 rounded-xl border-4 border-[#1b2029] bg-[#050a12] p-2.5 shadow-[inset_0_0_28px_rgba(0,0,0,0.9)] sm:grid-cols-[1.25fr_1fr] sm:p-3.5">
           {/* Active Enlarged Feed with 3D Parallax Tilt */}
           <div
             onMouseMove={(e) => {
@@ -76,9 +76,9 @@ export function MemoriesTask({ isCompleted, onComplete, onClose }: MemoriesTaskP
             style={{
               transform: `perspective(800px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
             }}
-            className="relative mb-3 overflow-hidden rounded-lg border-2 border-cyan-500/40 bg-[#08101e] p-3 transition-transform duration-150"
+            className="relative overflow-hidden rounded-lg border-2 border-cyan-500/40 bg-[#08101e] p-2.5 transition-transform duration-150 sm:p-3"
           >
-            <div className="mb-2 flex items-center justify-between font-mono text-[11px]">
+            <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] sm:mb-2 sm:text-[11px]">
               <span className="inline-flex items-center gap-1.5 font-bold text-red-400">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" aria-hidden="true" />
                 REC | {current.camLabel}
@@ -87,7 +87,7 @@ export function MemoriesTask({ isCompleted, onComplete, onClose }: MemoriesTaskP
             </div>
 
             <div
-              className="mb-2 flex h-32 items-center justify-center overflow-hidden rounded border-2 bg-slate-950/90 p-1 text-center sm:mb-2.5 sm:h-52 sm:p-1.5"
+              className="mb-2 flex h-36 items-center justify-center overflow-hidden rounded border-2 bg-slate-950/90 p-1 text-center sm:h-48"
               style={{ borderColor: `${current.accentColor}66` }}
             >
               {current.imageUrl ? (
@@ -111,11 +111,11 @@ export function MemoriesTask({ isCompleted, onComplete, onClose }: MemoriesTaskP
               )}
             </div>
 
-            <p className="text-sm leading-relaxed text-slate-200">{current.caption}</p>
+            <p className="text-xs leading-snug text-slate-200 sm:text-sm sm:leading-relaxed">{current.caption}</p>
           </div>
 
           {/* Camera Grid Preview */}
-          <div className="grid max-h-28 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-4">
+          <div className="grid max-h-[240px] grid-cols-2 content-start gap-2 overflow-y-auto pr-1 sm:max-h-[290px]">
             {memories.map((mem, idx) => {
               const isSeen = visited.includes(idx);
               const isActive = activeIdx === idx;

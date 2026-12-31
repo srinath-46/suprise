@@ -629,7 +629,7 @@ export function DropshipLobby({
       </div>
 
       {/* Bottom-Center PRIVATE + Code + 15/15 */}
-      <div className="pointer-events-none absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-4 sm:bottom-6 sm:gap-6">
+      <div className="pointer-events-none absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-4 sm:bottom-5 sm:gap-6">
         <span className="rounded-xl border-[3px] border-[#0b0e14] bg-red-600 px-3.5 py-1 font-display text-xs font-black tracking-widest text-white shadow-md sm:text-sm">
           PRIVATE
         </span>
