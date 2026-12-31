@@ -160,6 +160,7 @@ export function Skeld2DCanvas({
   }, [ventHopTriggerRef]);
 
   useEffect(() => {
+    if (!MISSION_CONFIG.customCharacterImageUrl) return;
     const img = new Image();
     img.src = MISSION_CONFIG.customCharacterImageUrl;
     img.onload = () => {

@@ -38,8 +38,8 @@ export const MISSION_CONFIG = {
   passcodeHint: "Hint: Our special dates",
   /** Target New Year midnight timestamp (local time) */
   targetDateIso: "2027-01-01T00:00:00",
-  /** Optional custom 2D character face/portrait image */
-  customCharacterImageUrl: "/memories/IMG_20261123_113911.jpg",
+  /** Optional custom 2D character face/portrait image (leave empty for classic cyan visor) */
+  customCharacterImageUrl: "",
   /** Optional custom Blender/realistic 3D character path in public/models/crewmate.glb */
   customModelUrl: "/models/crewmate.glb",
 
