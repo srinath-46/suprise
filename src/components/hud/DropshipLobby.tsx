@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { sfx } from "@/lib/sfx";
+import { VirtualJoystick } from "@/components/game2d/VirtualJoystick";
 
 export interface LobbyBot {
   name: string;
@@ -174,6 +175,7 @@ export function DropshipLobby({
   const [secondsLeft, setSecondsLeft] = useState(LOBBY_SECONDS);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const keysRef = useRef<Record<string, boolean>>({});
+  const joyRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const walkersRef = useRef<LobbyWalker[] | null>(null);
 
   // Initialize walkers ONCE so re-renders never snap the player back to spawn
@@ -289,13 +291,13 @@ export function DropshipLobby({
 
       for (const w of walkers) {
         if (w.isPlayer) {
-          let dx = 0;
-          let dy = 0;
+          let dx = joyRef.current.x;
+          let dy = joyRef.current.y;
           if (keys["w"] || keys["arrowup"]) dy -= 1;
           if (keys["s"] || keys["arrowdown"]) dy += 1;
           if (keys["a"] || keys["arrowleft"]) dx -= 1;
           if (keys["d"] || keys["arrowright"]) dx += 1;
-          if (dx !== 0 || dy !== 0) {
+          if (Math.hypot(dx, dy) > 0.1) {
             const len = Math.hypot(dx, dy);
             const speed = 215;
             const next = clampToCabin(
@@ -642,6 +644,15 @@ export function DropshipLobby({
         <div className="font-display text-sm font-black text-[#4ade80] au-text-outline-sm sm:text-base">
           {Math.min(15, bots.length + 1)}/15
         </div>
+      </div>
+
+      {/* Touch Joystick for Mobile Dropship Movement */}
+      <div className="md:hidden">
+        <VirtualJoystick
+          onChange={(vec) => {
+            joyRef.current = vec;
+          }}
+        />
       </div>
     </div>
   );

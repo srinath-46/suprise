@@ -51,10 +51,10 @@ export function VirtualJoystick({ onChange }: VirtualJoystickProps) {
       }}
       onPointerUp={resetStick}
       onPointerCancel={resetStick}
-      className="fixed bottom-5 left-5 z-30 flex h-28 w-28 touch-none select-none items-center justify-center rounded-full border-2 border-slate-400/50 bg-slate-900/60 shadow-xl"
+      className="fixed bottom-3 left-3 z-30 flex h-24 w-24 touch-none select-none items-center justify-center rounded-full border-2 border-slate-400/50 bg-slate-900/60 shadow-xl sm:bottom-5 sm:left-5 sm:h-28 sm:w-28"
     >
       <div
-        className="h-12 w-12 rounded-full border-2 border-white/80 bg-slate-300/80 shadow-md"
+        className="h-10 w-10 rounded-full border-2 border-white/80 bg-slate-300/80 shadow-md sm:h-12 sm:w-12"
         style={{
           transform: `translate(${knob.x}px, ${knob.y}px)`,
         }}

@@ -102,9 +102,9 @@ export function GameHUD({
   return (
     <>
       {/* Top Bar */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-start justify-between gap-2 p-2.5 md:p-4">
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-start justify-between gap-2 p-2 md:p-4">
         {/* Authentic Among Us Top-Left Task Bar + Task List */}
-        <div className="pointer-events-auto w-full max-w-[260px] space-y-1.5">
+        <div className="pointer-events-auto w-full max-w-[205px] space-y-1 sm:max-w-[250px] sm:space-y-1.5">
           {/* Green Segmented Progress Bar */}
           <div className="rounded-lg border-[3px] border-[#0b0e14] bg-[#2a313d]/90 p-1.5 shadow-lg">
             <div className="mb-1 flex items-center justify-between px-0.5 text-[11px] font-bold tracking-wide text-white au-text-outline-sm">
@@ -219,13 +219,13 @@ export function GameHUD({
 
       {/* Bottom-Right: Playable Role Ability + REPORT + USE */}
       {!activeTask && !showFinale && (
-        <div className="fixed bottom-5 right-5 z-30 flex items-center gap-3">
+        <div className="fixed bottom-3 right-3 z-30 flex items-center gap-2 sm:bottom-5 sm:right-5 sm:gap-3">
           {(playerRole === "SCIENTIST" || playerRole === "TRACKER") && onUseAbility && (
             <button
               type="button"
               onClick={onUseAbility}
               aria-label={playerRole === "SCIENTIST" ? "Open Vitals" : "Track Crewmate"}
-              className="flex h-20 w-20 flex-col items-center justify-center rounded-full border-[4px] border-[#0b0e14] bg-[#38e8ff] text-[#0b0e14] shadow-2xl transition hover:bg-cyan-300 active:scale-95"
+              className="flex h-16 w-16 flex-col items-center justify-center rounded-full border-[3px] border-[#0b0e14] bg-[#38e8ff] text-[#0b0e14] shadow-2xl transition hover:bg-cyan-300 active:scale-95 sm:h-20 sm:w-20 sm:border-[4px]"
             >
               {playerRole === "SCIENTIST" ? (
                 <Activity className="h-7 w-7 stroke-[2.5]" aria-hidden="true" />
@@ -290,14 +290,14 @@ export function GameHUD({
               disabled={!nearBot || killCooldown > 0}
               onClick={onKill}
               aria-label="Eliminate Crewmate"
-              className={`flex h-24 w-24 flex-col items-center justify-center rounded-full border-[4px] border-[#0b0e14] shadow-2xl transition ${
+              className={`flex h-20 w-20 flex-col items-center justify-center rounded-full border-[3px] border-[#0b0e14] shadow-2xl transition sm:h-24 sm:w-24 sm:border-[4px] ${
                 nearBot && killCooldown <= 0
                   ? "hud-pulse bg-[#ef4444] text-white hover:bg-red-400 active:scale-95"
                   : "cursor-not-allowed bg-[#475569]/65 text-slate-300 opacity-60"
               }`}
             >
-              <Skull className="h-8 w-8 stroke-[2.5]" aria-hidden="true" />
-              <span className="mt-0.5 text-xs font-black tracking-wider">
+              <Skull className="h-7 w-7 stroke-[2.5] sm:h-8 sm:w-8" aria-hidden="true" />
+              <span className="mt-0.5 text-[10px] font-black tracking-wider sm:text-xs">
                 {killCooldown > 0 ? `${killCooldown}s` : "KILL"}
               </span>
             </button>
@@ -308,14 +308,14 @@ export function GameHUD({
             disabled={!hasNearBody}
             onClick={onReportBody}
             aria-label="Report dead body"
-            className={`flex h-20 w-20 flex-col items-center justify-center rounded-full border-[4px] border-[#0b0e14] shadow-2xl transition ${
+            className={`flex h-16 w-16 flex-col items-center justify-center rounded-full border-[3px] border-[#0b0e14] shadow-2xl transition sm:h-20 sm:w-20 sm:border-[4px] ${
               hasNearBody
                 ? "hud-pulse bg-[#ef4444] text-white hover:bg-red-400 active:scale-95"
                 : "cursor-not-allowed bg-[#475569]/55 text-slate-400 opacity-45"
             }`}
           >
-            <Megaphone className="h-7 w-7 stroke-[2.5]" aria-hidden="true" />
-            <span className="mt-0.5 text-[11px] font-black tracking-wider">REPORT</span>
+            <Megaphone className="h-6 w-6 stroke-[2.5] sm:h-7 sm:w-7" aria-hidden="true" />
+            <span className="mt-0.5 text-[9px] font-black tracking-wider sm:text-[11px]">REPORT</span>
           </button>
 
           <button
@@ -323,14 +323,14 @@ export function GameHUD({
             disabled={!nearStation}
             onClick={() => nearStation && onUseStation(nearStation)}
             aria-label="Use station"
-            className={`flex h-24 w-24 flex-col items-center justify-center rounded-full border-[4px] border-[#0b0e14] shadow-2xl transition ${
+            className={`flex h-20 w-20 flex-col items-center justify-center rounded-full border-[3px] border-[#0b0e14] shadow-2xl transition sm:h-24 sm:w-24 sm:border-[4px] ${
               nearStation
                 ? "hud-pulse bg-[#e2e8f0] text-[#0b0e14] hover:bg-white active:scale-95"
                 : "cursor-not-allowed bg-[#475569]/65 text-slate-400 opacity-50"
             }`}
           >
-            <Wrench className="h-8 w-8 stroke-[2.5]" aria-hidden="true" />
-            <span className="mt-0.5 text-sm font-black tracking-wider">USE</span>
+            <Wrench className="h-7 w-7 stroke-[2.5] sm:h-8 sm:w-8" aria-hidden="true" />
+            <span className="mt-0.5 text-xs font-black tracking-wider sm:text-sm">USE</span>
           </button>
         </div>
       )}

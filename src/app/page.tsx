@@ -30,6 +30,7 @@ import { VictoryFinale } from "@/components/hud/VictoryFinale";
 import { SkeldMapModal } from "@/components/hud/SkeldMapModal";
 import { KillCutscene } from "@/components/hud/KillCutscene";
 import { DropshipLobby } from "@/components/hud/DropshipLobby";
+import { LandscapeGuard } from "@/components/hud/LandscapeGuard";
 
 const PLAYER_ROLES = ["IMPOSTOR", "CREWMATE", "SCIENTIST", "ENGINEER", "TRACKER"] as const;
 
@@ -324,6 +325,7 @@ export default function HomePage() {
 
   return (
     <main className="relative min-h-screen w-full overflow-hidden bg-[#040711]">
+      <LandscapeGuard />
       {/* Authentic 2.5D Walkable The Skeld Game Canvas */}
       <Skeld2DCanvas
         suitColor={suitColor}
